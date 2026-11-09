@@ -1,12 +1,12 @@
 {
-  "version": "pdf-tools-v3854d8b02c",
+  "version": "pdf-tools-v8654ce1538",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "3854d8b02c812f59d41f976cfba1c9028f71e1cb468f0b91148f8159eda906aa",
+  "compositeHash": "8654ce15383de02213c7e5a5b222d9f996a06cc78608f834859a13ba5831dfa9",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-09T01:48:40.863Z",
+  "builtAt": "2026-11-09T01:55:50.269Z",
   "totalFiles": 84,
-  "totalBytes": 3751237,
-  "totalMB": "3.58",
+  "totalBytes": 3779085,
+  "totalMB": "3.60",
   "files": [
     {
       "url": "./css/home.css",
@@ -115,8 +115,8 @@
     },
     {
       "url": "./js/core/pdf-crop.js",
-      "size": 4419,
-      "hash": "f3526bcb0412"
+      "size": 7741,
+      "hash": "00dfb82157df"
     },
     {
       "url": "./js/core/pdf-flatten.js",
@@ -230,8 +230,8 @@
     },
     {
       "url": "./js/pages/crop.js",
-      "size": 13547,
-      "hash": "fdf612858cda"
+      "size": 22876,
+      "hash": "75b9e7361414"
     },
     {
       "url": "./js/pages/flatten.js",
@@ -325,8 +325,8 @@
     },
     {
       "url": "./js/utils/i18n.js",
-      "size": 93620,
-      "hash": "04640b647782"
+      "size": 95783,
+      "hash": "a992d3ecfd18"
     },
     {
       "url": "./manifest.json",
@@ -345,8 +345,8 @@
     },
     {
       "url": "./pages/crop.html",
-      "size": 14680,
-      "hash": "85f4f1a4ed91"
+      "size": 27714,
+      "hash": "bbfd762ff251"
     },
     {
       "url": "./pages/flatten.html",

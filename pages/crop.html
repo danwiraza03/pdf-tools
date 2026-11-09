@@ -24,25 +24,107 @@
     .crop-layout {
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 16px;
+    }
+    .crop-disclaimer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-left: 4px solid #D97706;
+      border-radius: var(--radius-lg, 12px);
+      padding: 12px 16px;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .crop-disclaimer-card svg {
+      flex-shrink: 0;
+      color: #D97706;
     }
     .crop-toolbar-card {
       background: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-xl, 16px);
-      padding: 14px 20px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-md);
+      color: var(--text-primary);
+    }
+    .crop-toolbar-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 12px;
-      box-shadow: var(--shadow-md);
-      color: var(--text-primary);
     }
     .toolbar-group {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
+    }
+    .crop-margin-grid {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg, 12px);
+      padding: 8px 14px;
+    }
+    .margin-input-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+    .margin-input-field {
+      width: 58px;
+      height: 34px;
+      padding: 4px 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-align: center;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      box-sizing: border-box;
+    }
+    .margin-input-field:focus {
+      outline: none;
+      border-color: #D97706;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.2);
+    }
+    .unit-toggle-pill {
+      display: inline-flex;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      overflow: hidden;
+      height: 34px;
+    }
+    .unit-btn {
+      background: var(--bg-card);
+      border: none;
+      color: var(--text-secondary);
+      padding: 0 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 34px;
+      min-width: 38px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .unit-btn.active {
+      background: #D97706;
+      color: #ffffff;
     }
     .crop-stage-container {
       position: relative;
@@ -56,11 +138,12 @@
       justify-content: center;
       align-items: center;
       overflow: auto;
-      min-height: 520px;
-      max-height: 76vh;
+      min-height: 480px;
+      max-height: 72vh;
       box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
       box-sizing: border-box;
       touch-action: pan-y;
+      outline: none;
     }
     .crop-sheet-wrapper {
       position: relative;
@@ -92,52 +175,62 @@
     }
     .crop-box {
       position: absolute;
-      border: 2px solid #F59E0B;
+      border: 2px solid #D97706;
       box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.55);
       cursor: move;
       box-sizing: border-box;
       touch-action: none;
+      outline: none;
+    }
+    .crop-box:focus {
+      border-color: #B45309;
+      border-width: 2.5px;
     }
     .crop-handle {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 16px;
+      height: 16px;
       background: #ffffff;
-      border: 2.5px solid #F59E0B;
+      border: 2.5px solid #D97706;
       border-radius: 3px;
       box-sizing: border-box;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
       z-index: 20;
       touch-action: none;
     }
+    /* Touch target expansion (minimal 44px) */
     .crop-handle::before {
       content: '';
       position: absolute;
-      top: -12px;
-      left: -12px;
-      right: -12px;
-      bottom: -12px;
+      top: -15px;
+      left: -15px;
+      right: -15px;
+      bottom: -15px;
+      width: 44px;
+      height: 44px;
+      box-sizing: border-box;
     }
-    .crop-handle.tl { top: -7px; left: -7px; cursor: nwse-resize; }
-    .crop-handle.tr { top: -7px; right: -7px; cursor: nesw-resize; }
-    .crop-handle.bl { bottom: -7px; left: -7px; cursor: nesw-resize; }
-    .crop-handle.br { bottom: -7px; right: -7px; cursor: nwse-resize; }
-    .crop-handle.tc { top: -7px; left: calc(50% - 7px); cursor: ns-resize; }
-    .crop-handle.bc { bottom: -7px; left: calc(50% - 7px); cursor: ns-resize; }
-    .crop-handle.ml { top: calc(50% - 7px); left: -7px; cursor: ew-resize; }
-    .crop-handle.mr { top: calc(50% - 7px); right: -7px; cursor: ew-resize; }
+    .crop-handle.tl { top: -8px; left: -8px; cursor: nwse-resize; }
+    .crop-handle.tr { top: -8px; right: -8px; cursor: nesw-resize; }
+    .crop-handle.bl { bottom: -8px; left: -8px; cursor: nesw-resize; }
+    .crop-handle.br { bottom: -8px; right: -8px; cursor: nwse-resize; }
+    .crop-handle.tc { top: -8px; left: calc(50% - 8px); cursor: ns-resize; }
+    .crop-handle.bc { bottom: -8px; left: calc(50% - 8px); cursor: ns-resize; }
+    .crop-handle.ml { top: calc(50% - 8px); left: -8px; cursor: ew-resize; }
+    .crop-handle.mr { top: calc(50% - 8px); right: -8px; cursor: ew-resize; }
     
     .crop-info-pill {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-secondary);
       background: var(--bg-tertiary);
-      padding: 4px 12px;
+      padding: 6px 12px;
       border-radius: 20px;
       border: 1px solid var(--border-color);
+      white-space: nowrap;
     }
     .page-nav-pill {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 10px;
       background: var(--bg-tertiary);
@@ -145,6 +238,7 @@
       border-radius: 20px;
       border: 1px solid var(--border-color);
       color: var(--text-primary);
+      min-height: 44px;
     }
     .page-nav-pill button {
       background: transparent;
@@ -153,9 +247,13 @@
       font-weight: 600;
       font-size: 0.85rem;
       cursor: pointer;
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 6px 10px;
+      min-height: 36px;
+      min-width: 36px;
+      border-radius: 6px;
       transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
     }
     .page-nav-pill button:hover:not(:disabled) {
       background: var(--bg-card-hover);
@@ -163,6 +261,102 @@
     .page-nav-pill button:disabled {
       opacity: 0.35;
       cursor: not-allowed;
+    }
+
+    /* Result State */
+    .crop-result-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl, 16px);
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 580px;
+      margin: 30px auto;
+      box-shadow: var(--shadow-lg);
+    }
+    .crop-result-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(22, 163, 74, 0.12);
+      color: #16A34A;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    /* Modal Preview */
+    .crop-preview-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+    }
+    .crop-preview-modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl, 16px);
+      max-width: 800px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-xl);
+    }
+    .crop-preview-header {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .crop-preview-body {
+      padding: 20px;
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-stage);
+    }
+    .crop-preview-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .crop-toolbar-card {
+        padding: 12px;
+      }
+      .crop-toolbar-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .toolbar-group {
+        justify-content: center;
+      }
+      .crop-margin-grid {
+        justify-content: center;
+      }
+      .crop-stage-container {
+        padding: 12px;
+        min-height: 380px;
+      }
     }
   </style>
 </head>
@@ -183,7 +377,7 @@
 
       <!-- Tool Header -->
       <section class="tool-hero" style="margin-bottom: 24px;">
-        <div class="tool-hero-icon">
+        <div class="tool-hero-icon" style="color: #D97706; background: rgba(217, 119, 6, 0.12);">
           <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
         </div>
         <h1 data-i18n="crop.title">Crop & Trim PDF Margins</h1>
@@ -204,82 +398,169 @@
       <!-- Workspace State -->
       <div id="workspaceState" style="display: none;">
         <div class="crop-layout">
-          <!-- Control Header Bar -->
+          <!-- Disclaimer Banner -->
+          <div class="crop-disclaimer-card" id="cropDisclaimerCard">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-i18n="crop.disclaimer">Content outside the cropped area is hidden, not deleted. To permanently remove sensitive data, use the <a href="redact.html" class="underline-link" style="color: inherit; font-weight: 700; text-decoration: underline;">Redact tool</a>.</span>
+          </div>
+
+          <!-- Control Toolbar Card -->
           <div class="crop-toolbar-card">
-            <!-- Page Navigator -->
-            <div class="toolbar-group">
-              <div class="page-nav-pill">
-                <button type="button" id="prevPageBtn" data-i18n="crop.prev"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><polyline points="15 18 9 12 15 6"/></svg>Prev</button>
-                <span style="font-weight: 700; font-size: 0.85rem;" id="pageIndicator">Page 1 / 1</span>
-                <button type="button" id="nextPageBtn" data-i18n="crop.next">Next<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-left: 4px;"><polyline points="9 18 15 12 9 6"/></svg></button>
+            <!-- Row 1: Nav, View Fits, Quick Actions -->
+            <div class="crop-toolbar-row">
+              <!-- Page Navigator -->
+              <div class="toolbar-group">
+                <div class="page-nav-pill">
+                  <button type="button" id="prevPageBtn" data-i18n="crop.prev" aria-label="Previous Page"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-right: 4px;"><polyline points="15 18 9 12 15 6"/></svg>Prev</button>
+                  <span style="font-weight: 700; font-size: 0.85rem;" id="pageIndicator">Page 1 / 1</span>
+                  <button type="button" id="nextPageBtn" data-i18n="crop.next" aria-label="Next Page">Next<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align: middle; margin-left: 4px;"><polyline points="9 18 15 12 9 6"/></svg></button>
+                </div>
+              </div>
+
+              <!-- View Fit Presets -->
+              <div class="toolbar-group">
+                <button type="button" id="btnFitPage" class="btn btn-secondary btn-sm" style="min-height: 44px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <span data-i18n="crop.fit_page">Fit Page (100% Full)</span>
+                </button>
+                <button type="button" id="btnFitWidth" class="btn btn-ghost btn-sm" style="min-height: 44px;">
+                  <span data-i18n="crop.fit_width">Fit Width</span>
+                </button>
+              </div>
+
+              <!-- Quick Auto-Trim & Reset Actions -->
+              <div class="toolbar-group">
+                <button type="button" id="btnAutoTrim" class="btn btn-sm btn-ghost" style="min-height: 44px; border: 1px solid #D97706; color: #D97706; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
+                  <span data-i18n="crop.auto_trim">Auto-Trim Margins</span>
+                </button>
+                <button type="button" id="btnResetCrop" class="btn btn-sm btn-ghost" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+                  <span data-i18n="crop.reset_box">Reset Box</span>
+                </button>
               </div>
             </div>
 
-            <!-- View Fit Presets -->
-            <div class="toolbar-group">
-              <button type="button" id="btnFitPage" class="btn btn-secondary btn-sm" style="font-weight: 600; display: flex; align-items: center; gap: 6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                <span data-i18n="crop.fit_page">Fit Page (100% Full)</span>
-              </button>
-              <button type="button" id="btnFitWidth" class="btn btn-ghost btn-sm">
-                <span data-i18n="crop.fit_width">Fit Width</span>
-              </button>
-            </div>
+            <!-- Row 2: Margins Inputs, Unit, Scope, Preview & Apply -->
+            <div class="crop-toolbar-row">
+              <!-- Margin Inputs (Top, Right, Bottom, Left) -->
+              <div class="crop-margin-grid">
+                <div class="unit-toggle-pill" role="group" aria-label="Unit">
+                  <button type="button" id="unitPctBtn" class="unit-btn active" data-unit="pct" data-i18n="crop.unit_pct">%</button>
+                  <button type="button" id="unitMmBtn" class="unit-btn" data-unit="mm" data-i18n="crop.unit_mm">mm</button>
+                </div>
+                <label class="margin-input-group">
+                  <span data-i18n="crop.margin_top">Top</span>
+                  <input type="number" id="marginTopInput" class="margin-input-field" min="0" max="95" step="0.5" value="5" aria-label="Margin Top">
+                </label>
+                <label class="margin-input-group">
+                  <span data-i18n="crop.margin_right">Right</span>
+                  <input type="number" id="marginRightInput" class="margin-input-field" min="0" max="95" step="0.5" value="5" aria-label="Margin Right">
+                </label>
+                <label class="margin-input-group">
+                  <span data-i18n="crop.margin_bottom">Bottom</span>
+                  <input type="number" id="marginBottomInput" class="margin-input-field" min="0" max="95" step="0.5" value="5" aria-label="Margin Bottom">
+                </label>
+                <label class="margin-input-group">
+                  <span data-i18n="crop.margin_left">Left</span>
+                  <input type="number" id="marginLeftInput" class="margin-input-field" min="0" max="95" step="0.5" value="5" aria-label="Margin Left">
+                </label>
+              </div>
 
-            <!-- Quick Auto-Trim & Reset Actions -->
-            <div class="toolbar-group">
-              <button type="button" id="btnAutoTrim" class="btn btn-sm btn-ghost" style="border: 1px solid #3b82f6; color: #3b82f6; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></svg>
-                <span data-i18n="crop.auto_trim">Auto-Trim Margins</span>
-              </button>
-              <button type="button" id="btnResetCrop" class="btn btn-sm btn-ghost" style="display: flex; align-items: center; gap: 6px;">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
-                <span data-i18n="crop.reset_box">Reset Box</span>
-              </button>
-            </div>
+              <!-- Scope & Range -->
+              <div class="toolbar-group">
+                <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);" data-i18n="crop.apply_to">Apply to:</label>
+                <select id="cropScopeSelect" class="form-input" style="padding: 4px 10px; font-size: 0.85rem; height: 38px; min-height: 38px;">
+                  <option value="all" selected data-i18n="crop.all_pages">All Pages</option>
+                  <option value="current" data-i18n="crop.current_page">Current Page Only</option>
+                  <option value="range" data-i18n="crop.page_range_option">Page Range</option>
+                </select>
+                <input type="text" id="cropRangeInput" class="form-input" style="display: none; width: 110px; height: 38px; min-height: 38px; font-size: 0.85rem; padding: 4px 8px;" placeholder="e.g. 1, 3-5" data-i18n-attr="placeholder:crop.page_range_placeholder" aria-label="Page Range">
+              </div>
 
-            <!-- Scope -->
-            <div class="toolbar-group">
-              <label style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);" data-i18n="crop.apply_to">Apply to:</label>
-              <select id="cropScopeSelect" class="form-input" style="padding: 4px 10px; font-size: 0.85rem; height: 32px;">
-                <option value="all" selected data-i18n="crop.all_pages">All Pages</option>
-                <option value="current" data-i18n="crop.current_page">Current Page Only</option>
-              </select>
-            </div>
+              <!-- Crop Dimensions Badge -->
+              <div class="crop-info-pill" id="cropDimensionsBadge">
+                Crop Area: 90% × 90%
+              </div>
 
-            <!-- Crop Info Badge -->
-            <div class="crop-info-pill" id="cropDimensionsBadge">
-              Box: 100%
+              <!-- Action Buttons -->
+              <div class="toolbar-group">
+                <button type="button" id="btnPreviewResult" class="btn btn-secondary btn-md" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <span data-i18n="crop.preview_btn">Preview Result</span>
+                </button>
+                <button type="button" id="btnApplyCrop" class="btn btn-primary btn-md" style="min-height: 44px; font-weight: 700; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; display: inline-flex; align-items: center; gap: 6px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+                  <span id="applyCropText" data-i18n="crop.download_btn">Crop & Download PDF</span>
+                </button>
+                <button type="button" id="openStudioBtn" class="btn btn-secondary btn-md" style="min-height: 44px; display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  <span data-i18n="action.open_studio">Open in PDF Studio</span>
+                </button>
+              </div>
             </div>
-
-            <!-- Download Action -->
-            <button type="button" id="btnApplyCrop" class="btn btn-primary btn-md" style="font-weight: 700; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border: none; display: inline-flex; align-items: center; gap: 6px;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
-              <span id="applyCropText" data-i18n="crop.download_btn">Crop & Download PDF</span>
-            </button>
-            <button type="button" id="openStudioBtn" class="btn btn-secondary btn-md" style="display: inline-flex; align-items: center; gap: 6px; font-weight: 600;">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              <span data-i18n="action.open_studio">Open in PDF Studio</span>
-            </button>
           </div>
 
-          <!-- Visual Crop Canvas Stage (100% Full Page View) -->
-          <div class="crop-stage-container" id="cropStageContainer">
+          <!-- Visual Crop Canvas Stage (Arrow keys navigable) -->
+          <div class="crop-stage-container" id="cropStageContainer" tabindex="0" role="region" aria-label="Crop Stage (Use arrow keys to move box)">
             <div class="crop-sheet-wrapper" id="cropSheetWrapper">
               <canvas id="cropCanvas"></canvas>
               <div class="crop-overlay" id="cropOverlay">
-                <div class="crop-box" id="cropBox">
-                  <div class="crop-handle tl" data-handle="tl"></div>
-                  <div class="crop-handle tr" data-handle="tr"></div>
-                  <div class="crop-handle bl" data-handle="bl"></div>
-                  <div class="crop-handle br" data-handle="br"></div>
-                  <div class="crop-handle tc" data-handle="tc"></div>
-                  <div class="crop-handle bc" data-handle="bc"></div>
-                  <div class="crop-handle ml" data-handle="ml"></div>
-                  <div class="crop-handle mr" data-handle="mr"></div>
+                <div class="crop-box" id="cropBox" tabindex="0" role="slider" aria-label="Interactive Crop Selection Box">
+                  <div class="crop-handle tl" data-handle="tl" aria-label="Handle Top Left"></div>
+                  <div class="crop-handle tr" data-handle="tr" aria-label="Handle Top Right"></div>
+                  <div class="crop-handle bl" data-handle="bl" aria-label="Handle Bottom Left"></div>
+                  <div class="crop-handle br" data-handle="br" aria-label="Handle Bottom Right"></div>
+                  <div class="crop-handle tc" data-handle="tc" aria-label="Handle Top Center"></div>
+                  <div class="crop-handle bc" data-handle="bc" aria-label="Handle Bottom Center"></div>
+                  <div class="crop-handle ml" data-handle="ml" aria-label="Handle Middle Left"></div>
+                  <div class="crop-handle mr" data-handle="mr" aria-label="Handle Middle Right"></div>
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result State -->
+      <div id="resultState" style="display: none;">
+        <div class="crop-result-card">
+          <div class="crop-result-icon">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 style="margin-bottom: 8px;" data-i18n="crop.success_title">PDF Cropped Successfully!</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 24px;" data-i18n="crop.success_desc">Your PDF has been trimmed and cropped locally with 100% privacy.</p>
+          <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" id="resultDownloadBtn" class="btn btn-primary btn-lg" style="min-height: 48px; background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); border: none; display: inline-flex; align-items: center; gap: 8px; font-weight: 700;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="crop.download_now">Download PDF</span>
+            </button>
+            <button type="button" id="resultResetBtn" class="btn btn-secondary btn-lg" style="min-height: 48px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+              <span data-i18n="crop.crop_another">Crop Another File</span>
+            </button>
+            <button type="button" id="resultStudioBtn" class="btn btn-ghost btn-lg" style="min-height: 48px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+              <span data-i18n="action.open_studio">Open in PDF Studio</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Preview Modal -->
+      <div class="crop-preview-backdrop" id="cropPreviewBackdrop">
+        <div class="crop-preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+          <div class="crop-preview-header">
+            <span id="previewModalTitle" data-i18n="crop.preview_title">Cropped Page Preview</span>
+            <button type="button" id="closePreviewBtn" class="btn btn-ghost btn-sm" aria-label="Close" style="min-height: 36px; min-width: 36px; padding: 4px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+          </div>
+          <div class="crop-preview-body">
+            <canvas id="cropPreviewCanvas" style="box-shadow: 0 4px 20px rgba(0,0,0,0.25); max-width: 100%; height: auto; border-radius: 4px; background: #fff;"></canvas>
+          </div>
+          <div class="crop-preview-footer">
+            <button type="button" id="closePreviewFooterBtn" class="btn btn-secondary btn-sm" style="min-height: 40px;" data-i18n="crop.close_preview">Close Preview</button>
           </div>
         </div>
       </div>
