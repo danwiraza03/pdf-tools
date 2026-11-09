@@ -138,8 +138,8 @@
       justify-content: center;
       align-items: center;
       overflow: auto;
-      min-height: 480px;
-      max-height: 72vh;
+      min-height: 520px;
+      max-height: 76vh;
       box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.08);
       box-sizing: border-box;
       touch-action: pan-y;
@@ -353,10 +353,6 @@
       .crop-margin-grid {
         justify-content: center;
       }
-      .crop-stage-container {
-        padding: 12px;
-        min-height: 380px;
-      }
     }
   </style>
 </head>
@@ -398,12 +394,6 @@
       <!-- Workspace State -->
       <div id="workspaceState" style="display: none;">
         <div class="crop-layout">
-          <!-- Disclaimer Banner -->
-          <div class="crop-disclaimer-card" id="cropDisclaimerCard">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-            <span data-i18n="crop.disclaimer">Content outside the cropped area is hidden, not deleted. To permanently remove sensitive data, use the <a href="redact.html" class="underline-link" style="color: inherit; font-weight: 700; text-decoration: underline;">Redact tool</a>.</span>
-          </div>
-
           <!-- Control Toolbar Card -->
           <div class="crop-toolbar-card">
             <!-- Row 1: Nav, View Fits, Quick Actions -->
@@ -502,7 +492,7 @@
           </div>
 
           <!-- Visual Crop Canvas Stage (Arrow keys navigable) -->
-          <div class="crop-stage-container" id="cropStageContainer" tabindex="0" role="region" aria-label="Crop Stage (Use arrow keys to move box)">
+          <div class="crop-stage-container" id="cropStageContainer">
             <div class="crop-sheet-wrapper" id="cropSheetWrapper">
               <canvas id="cropCanvas"></canvas>
               <div class="crop-overlay" id="cropOverlay">
@@ -518,6 +508,12 @@
                 </div>
               </div>
             </div>
+          </div>
+
+          <!-- Disclaimer Banner -->
+          <div class="crop-disclaimer-card" id="cropDisclaimerCard" style="margin-top: 8px;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <span data-i18n="crop.disclaimer">Content outside the cropped area is hidden, not deleted. To permanently remove sensitive data, use the <a href="redact.html" class="underline-link" style="color: inherit; font-weight: 700; text-decoration: underline;">Redact tool</a>.</span>
           </div>
         </div>
       </div>

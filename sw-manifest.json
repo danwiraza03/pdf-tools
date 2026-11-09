@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-v8654ce1538",
+  "version": "pdf-tools-v8cfb8ea369",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "8654ce15383de02213c7e5a5b222d9f996a06cc78608f834859a13ba5831dfa9",
+  "compositeHash": "8cfb8ea36918272a4f2254e75322b75e8600ed5ea7e470489bd9ff425d12446f",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-09T01:55:50.269Z",
+  "builtAt": "2026-11-09T03:38:39.927Z",
   "totalFiles": 84,
-  "totalBytes": 3779085,
+  "totalBytes": 3778942,
   "totalMB": "3.60",
   "files": [
     {
@@ -345,8 +345,8 @@
     },
     {
       "url": "./pages/crop.html",
-      "size": 27714,
-      "hash": "bbfd762ff251"
+      "size": 27571,
+      "hash": "74bec67c1f79"
     },
     {
       "url": "./pages/flatten.html",
