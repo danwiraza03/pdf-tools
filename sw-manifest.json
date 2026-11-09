@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-v32279c24be",
+  "version": "pdf-tools-v3854d8b02c",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "32279c24beb683dd63dd1a3888ab901b951f4bcded8b8683a1d442760add00e8",
+  "compositeHash": "3854d8b02c812f59d41f976cfba1c9028f71e1cb468f0b91148f8159eda906aa",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-05T06:08:58.128Z",
+  "builtAt": "2026-11-09T01:48:40.863Z",
   "totalFiles": 84,
-  "totalBytes": 3751168,
+  "totalBytes": 3751237,
   "totalMB": "3.58",
   "files": [
     {
@@ -65,8 +65,8 @@
     },
     {
       "url": "./index.html",
-      "size": 39057,
-      "hash": "68748242f980"
+      "size": 39118,
+      "hash": "29da22002ff7"
     },
     {
       "url": "./js/app.js",
@@ -80,8 +80,8 @@
     },
     {
       "url": "./js/components/header.js",
-      "size": 43873,
-      "hash": "f6e4417a39ca"
+      "size": 43881,
+      "hash": "9dd3aa751251"
     },
     {
       "url": "./js/components/modal.js",

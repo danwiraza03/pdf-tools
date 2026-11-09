@@ -331,7 +331,7 @@
     { title: 'ORGANIZE PDF', titleKey: 'mega.organize', toolIds: ['merge', 'split', 'remove-pages', 'reorder', 'rotate', 'crop'] },
     { title: 'OPTIMIZE PDF', titleKey: 'mega.optimize', toolIds: ['compress', 'ocr', 'grayscale', 'flatten', 'protect', 'redact'] },
     { title: 'CONVERT PDF', titleKey: 'mega.convert', toolIds: ['jpg-to-pdf', 'pdf-to-jpg'] },
-    { title: 'EDIT PDF', titleKey: 'mega.edit', toolIds: ['studio', 'page-number', 'watermark', 'sign', 'form-fill', 'batch'] }
+    { title: 'EDIT PDF', titleKey: 'mega.edit', toolIds: ['studio', 'page-number', 'watermark', 'sign', 'form-fill', 'crop', 'batch'] }
   ];
 
   /**

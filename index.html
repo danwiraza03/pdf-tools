@@ -315,7 +315,7 @@
         </a>
 
         <!-- 15. Crop & Trim PDF -->
-        <a href="pages/crop.html" class="tool-grid-card" data-category="organize" style="--card-brand-color: #D97706;">
+        <a href="pages/crop.html" class="tool-grid-card" data-category="organize edit" style="--card-brand-color: #D97706;">
           <div class="tool-icon-box icon-crop">
             <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14M18 22V8a2 2 0 0 0-2-2H2"/></svg>
           </div>
@@ -468,8 +468,9 @@
           const targetCategory = btn.dataset.category;
 
           toolCards.forEach(card => {
-            const cardCat = card.dataset.category;
-            if (targetCategory === 'all' || cardCat === targetCategory) {
+            const cardCat = card.dataset.category || '';
+            const cats = cardCat.split(/\s+/);
+            if (targetCategory === 'all' || cats.includes(targetCategory)) {
               card.classList.remove('filter-hidden');
             } else {
               card.classList.add('filter-hidden');

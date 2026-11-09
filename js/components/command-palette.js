@@ -111,6 +111,17 @@
       keywords: ['crop', 'trim', 'potong', 'margin', 'whitespace', 'pangkas', 'batas kertas']
     },
     {
+      id: 'redact',
+      name: 'Redact PDF',
+      category: 'Security',
+      color: '#DC2626',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><rect x="7" y="8" width="10" height="3" fill="currentColor"/><rect x="7" y="13" width="6" height="3" fill="currentColor"/></svg>',
+      url: prefix + 'redact.html',
+      badge: 'Permanent Anti-Leak',
+      desc: 'Hapus permanen informasi sensitif dan rahasia dengan teknologi rasterisasi anti-bocor.',
+      keywords: ['redact', 'redaksi', 'sensor', 'blackout', 'privacy', 'privasi', 'rahasia', 'sensitive', 'anti-leak', 'hapus data', 'keamanan']
+    },
+    {
       id: 'flatten',
       name: 'Flatten PDF',
       category: 'Security',
