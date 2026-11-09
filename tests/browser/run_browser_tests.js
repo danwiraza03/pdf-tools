@@ -33,6 +33,7 @@ const { runEditPdfNavSuite } = require('./test_edit_pdf_nav');
 const { runRedactPageSuite } = require('./test_redact_page');
 const { runMergeLoadingStateSuite } = require('./test_merge_loading_state');
 const { runProtectedInputsAllPagesSuite } = require('./test_protected_inputs_all_pages');
+const { runCropPdfSuite } = require('./test_crop_pdf');
 
 const TEST_PORT = 8765;
 const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
@@ -388,6 +389,13 @@ async function main() {
         name: 'Merge Loading State & Asynchronous Loading Queue Suite',
         run: async () => {
           await runMergeLoadingStateSuite(browser, BASE_URL);
+        }
+      },
+      {
+        id: 'croppdf',
+        name: 'Crop PDF Core Engine & Touch UI Suite',
+        run: async () => {
+          await runCropPdfSuite(browser, BASE_URL);
         }
       }
     ];
