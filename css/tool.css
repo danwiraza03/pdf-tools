@@ -2434,6 +2434,11 @@
   flex-wrap: wrap;
 }
 
+.tool-crosslink-tip span[data-i18n="tip.page_organizer_hint"] {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
 @media (max-width: 600px) {
   .tool-crosslink-tip {
     flex-direction: column;
