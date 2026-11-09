@@ -6,6 +6,16 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Peningkatan Kontrol & Antarmuka Crop PDF**:
+  - Kolom input angka margin interaktif (Atas, Kanan, Bawah, Kiri) dengan pilihan satuan milimeter (`mm`) dan persentase (`%`) yang tersinkronisasi langsung dua arah dengan kotak potong visual.
+  - Dukungan tombol panah keyboard (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` beserta pengubah `Shift`) untuk menggeser kotak potong secara presisi.
+  - Pilihan cakupan pemotongan yang fleksibel: Semua Halaman (`all`), Halaman Ini Saja (`current`), dan Rentang Halaman kustom (`range`, contoh `1, 3-5`).
+  - Modal pratinjau hasil instan sebelum mengunduh (`#cropPreviewModal`) untuk memeriksa tampilan visual halaman yang telah dipotong.
+  - Layar hasil pemrosesan (`#resultState`) dengan opsi Unduh PDF, Potong Berkas Lain, dan Buka di PDF Studio.
+  - Banner keterangan dwibahasa peringatan redaksi: *"Bagian di luar area potong disembunyikan, bukan dihapus. Untuk menghapus isi sensitif, gunakan alat Redaksi."*
+  - Modal konfirmasi kustom saat menyeret atau memilih berkas baru ketika area potong telah diatur.
+- **Uji Penjaga Menu Statis (`tests/test_menu_guard.js`)**: Pengujian Node otomatis yang terdaftar di `tests/run_all.js` untuk memastikan seluruh halaman alat publik wajib terdaftar lengkap di kartu beranda, mega menu, laci menu HP, palet perintah, sitemap XML, dan Service Worker precache.
+- **Rangkaian Pengujian Browser Crop PDF (`tests/browser/test_crop_pdf.js`)**: Pengujian komprehensif Playwright pada Chromium dan iPhone 13 (WebKit) yang memvalidasi CropBox tengah, halaman rotasi 90°, MediaBox offset, cakupan rentang halaman, deteksi otomatis batas isi (auto-trim), interaksi seret sentuh tanpa scroll, target sentuh >= 44px, serta mutation check pada konversi koordinat rotasi.
 - **Chained Actions Antar-Alat**: Alur kerja berantai in-memory (`PDFTools.ChainedActions`) di layar hasil pemrosesan (Gabung, Kompres, Flatten, Hapus Halaman, Susun Ulang, Kunci PDF) yang memungkinkan pengguna meneruskan dokumen hasil langsung ke alat berikutnya tanpa perlu mengunduh dan mengunggah ulang.
 - **Profil Test Cepat Browser (`npm run test:browser:quick`)**: Profil pengujian cepat Playwright yang mengeksekusi 24 suite browser inti dalam durasi jauh lebih singkat untuk meningkatkan kecepatan iterasi pengembangan.
 
@@ -22,6 +32,9 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Diperbaiki
 
+- Alat Crop PDF kembali tampil di semua menu (kategori `organize` dan `edit` pada kartu beranda, mega menu kolom Organize dan Edit PDF, laci menu HP, palet perintah, sitemap XML, dan precache Service Worker).
+- Memperbaiki bug perhitungan posisi vertikal (`cropRect.y`) saat menyeret gagang atas (`top handle`) pada kotak potong sehingga tidak ada lagi lonjakan koordinat.
+- Mendaftarkan alat Redact PDF (`redact.html`) ke dalam palet perintah (`js/components/command-palette.js`).
 - PDF yang hanya dibatasi izinnya (misalnya dilarang mencetak atau menyalin) kini langsung diproses di semua alat; sebelumnya beberapa alat, seperti Kompres, menampilkan galat.
 - Tombol di halaman Gabung kini menunggu sampai berkas selesai dimuat, dan pilihan Expand All atau Collapse All ikut diterapkan pada berkas yang ditambahkan kemudian.
 
