@@ -6,6 +6,14 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Web Worker Khusus Operasi Berat PDF-Lib (`js/workers/pdf-worker.js`)**:
+  - Offloading operasi berat `pdf-lib` (penggabungan/merge, enkripsi/protect, flattening, rotasi, dan penghapusan halaman) ke thread latar belakang Web Worker independen.
+  - Mencegah UI freeze dan lag pada browser desktop dan perangkat mobile saat memproses dokumen besar (50-200+ halaman).
+  - Transferable Objects (`[ArrayBuffer]`) untuk transfer biner zero-copy berkecepatan tinggi.
+  - Streaming progres real-time (`onProgress`) langsung dari worker thread.
+  - Wrapper klien cerdas `js/core/pdf-worker-client.js` dengan mekanisme fallback otomatis ke main-thread jika Web Worker tidak didukung atau mengalami kendala runtime.
+  - Rangkaian pengujian browser Playwright `tests/browser/test_pdf_worker.js` memvalidasi inisialisasi worker, background merge, background protect, streaming progress, dan kontrak fallback.
+
 - **Konsolidasi Halaman Pensiun (`pages/retired.html`)**:
   - Halaman pemberitahuan pensiun terpadu yang membaca parameter URL (`?tool=<nama>`) untuk menampilkan nama fitur dan badge secara dinamis.
   - Penggantian 5 berkas HTML terpisah (`docx-to-pdf.html`, `pdf-to-docx.html`, `pdf-to-xlsx.html`, `xlsx-to-pdf.html`, `scan-pdf.html`) menjadi berkas pengalihan (redirect) minimal yang ramah bookmark pengguna lama dengan tetap mematuhi Content Security Policy (CSP).

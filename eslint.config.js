@@ -50,6 +50,17 @@ module.exports = [
     }
   },
 
+  // 1c. Worker globals for js/workers/**
+  {
+    files: ['js/workers/**/*.js'],
+    languageOptions: {
+      globals: {
+        ...globals.worker,
+        importScripts: 'readonly'
+      }
+    }
+  },
+
   // 1d. File-specific overrides
   // js/editor/redaction-engine.js -> Buffer (Node raster fallback and createNodeRasterPng test helper)
   {

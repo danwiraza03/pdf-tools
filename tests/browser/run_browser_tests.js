@@ -35,6 +35,7 @@ const { runMergeLoadingStateSuite } = require('./test_merge_loading_state');
 const { runProtectedInputsAllPagesSuite } = require('./test_protected_inputs_all_pages');
 const { runCropPdfSuite } = require('./test_crop_pdf');
 const { runComparePdfSuite } = require('./test_compare_pdf');
+const { runPdfWorkerSuite } = require('./test_pdf_worker');
 
 const TEST_PORT = 8765;
 const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
@@ -404,6 +405,13 @@ async function main() {
         name: 'Compare PDF Core Engine & Interactive UI Suite',
         run: async () => {
           await runComparePdfSuite(browser, BASE_URL);
+        }
+      },
+      {
+        id: 'pdfworker',
+        name: 'PDF-Lib Dedicated Web Worker Offloading Suite',
+        run: async () => {
+          await runPdfWorkerSuite(browser, BASE_URL);
         }
       }
     ];

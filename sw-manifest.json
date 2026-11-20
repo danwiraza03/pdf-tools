@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-vc0349fa3ab",
+  "version": "pdf-tools-v3466bdf9bd",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "c0349fa3abc38fbfe017cea6b382d4cf8f2b739ba04206c11af6935405fb17a9",
+  "compositeHash": "3466bdf9bd53bbe252749c6b6d843cdd59493f73e4f90c481036d8e13560f6b8",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-20T10:06:33.214Z",
-  "totalFiles": 90,
-  "totalBytes": 3885630,
+  "builtAt": "2026-11-20T10:22:52.994Z",
+  "totalFiles": 91,
+  "totalBytes": 3893974,
   "totalMB": "3.71",
   "files": [
     {
@@ -189,6 +189,11 @@
       "hash": "817f1fd2ff66"
     },
     {
+      "url": "./js/core/pdf-worker-client.js",
+      "size": 8228,
+      "hash": "f53430f9b579"
+    },
+    {
       "url": "./js/editor/pdf-coordinate-engine.js",
       "size": 5208,
       "hash": "c71fdb4fc3e8"
@@ -355,8 +360,8 @@
     },
     {
       "url": "./pages/batch.html",
-      "size": 22299,
-      "hash": "62ce07436bec"
+      "size": 22357,
+      "hash": "0fb8268fd12e"
     },
     {
       "url": "./pages/compare.html",
@@ -400,8 +405,8 @@
     },
     {
       "url": "./pages/merge.html",
-      "size": 18537,
-      "hash": "d97198f7befb"
+      "size": 18595,
+      "hash": "8796604e0f7d"
     },
     {
       "url": "./pages/ocr.html",

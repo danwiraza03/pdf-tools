@@ -35,7 +35,7 @@
 | 2b. Pemulihan & Modernisasi Crop PDF | **Selesai** | `pages/crop.html`, input margin mm/%, arrow keys, range scope, auto-trim, guard test `tests/test_menu_guard.js`, browser suite `tests/browser/test_crop_pdf.js` |
 | 2c. Konsolidasi & Pembersihan Halaman Retired | **Selesai** | Halaman terpadu `pages/retired.html?tool=...` menggantikan 5 file pensiun terpisah dengan redirect minimal dan navigasi ramah |
 | 3. Kompresi yang Mempertahankan Teks (Mode Seimbang) | **Selesai** | Mode Seimbang dengan downsampling JPEG stream selesai |
-| 4. Web Worker untuk Pemrosesan pdf-lib | **Belum** | Profiling memori/UI thread menunggu pengujian performa mobile lanjutan |
+| 4. Web Worker untuk Pemrosesan pdf-lib | **Selesai** | Worker khusus `js/workers/pdf-worker.js` dan client wrapper `js/core/pdf-worker-client.js` dengan fallback transparan dan browser suite `tests/browser/test_pdf_worker.js` |
 | 5. Konversi Baru yang Layak Offline | **Belum** | Prioritas menengah v1.3.0 (misal: PDF ke PPTX slide gambar) |
 | 6. PWA Manifest (Shortcuts, Screenshots, Bahasa) | **Selesai** | `manifest.json`, `tests/check_manifest_pwa.js`, screenshot desktop & mobile |
 | 7. Pengetatan CSP (Pelepasan 'unsafe-eval') | **Selesai** | Dilepas dari CSP meta di semua halaman dengan `isEvalSupported: false` |
