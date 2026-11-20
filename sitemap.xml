@@ -11,6 +11,11 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://danwiraza03.github.io/pdf-tools/pages/compare.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://danwiraza03.github.io/pdf-tools/pages/compress.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

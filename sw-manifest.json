@@ -1,12 +1,12 @@
 {
-  "version": "pdf-tools-ve5a3322978",
+  "version": "pdf-tools-v37e50761a0",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "e5a3322978a343caa0c6952bf75a2201529e3cb42c2c4e27ab6d8cdd0222a0df",
+  "compositeHash": "37e50761a00eaabfe37349e5305f5c94772c52d861a9e99b80261fca045fba78",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-20T08:35:59.907Z",
-  "totalFiles": 84,
-  "totalBytes": 3781810,
-  "totalMB": "3.61",
+  "builtAt": "2026-11-20T09:04:25.698Z",
+  "totalFiles": 87,
+  "totalBytes": 3836880,
+  "totalMB": "3.66",
   "files": [
     {
       "url": "./css/home.css",
@@ -65,13 +65,13 @@
     },
     {
       "url": "./index.html",
-      "size": 39118,
-      "hash": "29da22002ff7"
+      "size": 40095,
+      "hash": "460c72bd7d6d"
     },
     {
       "url": "./js/app.js",
-      "size": 55438,
-      "hash": "640a8f0190fb"
+      "size": 56658,
+      "hash": "91fbf9e8328c"
     },
     {
       "url": "./js/components/dropzone.js",
@@ -80,8 +80,8 @@
     },
     {
       "url": "./js/components/header.js",
-      "size": 43881,
-      "hash": "9dd3aa751251"
+      "size": 44726,
+      "hash": "0dcaa9693210"
     },
     {
       "url": "./js/components/modal.js",
@@ -102,6 +102,11 @@
       "url": "./js/core/jpg-to-pdf.js",
       "size": 2973,
       "hash": "bd3d86492c0a"
+    },
+    {
+      "url": "./js/core/pdf-compare.js",
+      "size": 12722,
+      "hash": "b660e49da237"
     },
     {
       "url": "./js/core/pdf-compress.js",
@@ -224,6 +229,11 @@
       "hash": "bc74f3b61099"
     },
     {
+      "url": "./js/pages/compare.js",
+      "size": 14898,
+      "hash": "07956424edc3"
+    },
+    {
       "url": "./js/pages/compress.js",
       "size": 17302,
       "hash": "95c60a79e58b"
@@ -325,8 +335,8 @@
     },
     {
       "url": "./js/utils/i18n.js",
-      "size": 95783,
-      "hash": "a992d3ecfd18"
+      "size": 97966,
+      "hash": "2190f1ae2ff1"
     },
     {
       "url": "./manifest.json",
@@ -337,6 +347,11 @@
       "url": "./pages/batch.html",
       "size": 22299,
       "hash": "62ce07436bec"
+    },
+    {
+      "url": "./pages/compare.html",
+      "size": 22225,
+      "hash": "adb98fdd4219"
     },
     {
       "url": "./pages/compress.html",

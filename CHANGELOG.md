@@ -6,6 +6,13 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Halaman Mandiri Compare PDF (`pages/compare.html`)**:
+  - Halaman mandiri 6 bagian untuk membandingkan dua versi dokumen PDF secara 100% offline di peramban.
+  - Tiga mode tampilan perbandingan: Berdampingan (Side-by-Side) dengan sinkronisasi halaman, Tumpang Tindih (Overlay) dengan slider transparansi opasitas, dan Daftar Perubahan Teks (Text Diff) baris per baris.
+  - Ringkasan statistik otomatis (jumlah halaman berbeda, halaman identik, persentase kemiripan) dan unduhan laporan teks terperinci.
+  - Pendaftaran lengkap di 6 saluran navigasi (Beranda, Mega Menu, Mobile Drawer, Palet Perintah, Sitemap XML, dan Precache Service Worker).
+  - Rangkaian pengujian browser Playwright `tests/browser/test_compare_pdf.js` dengan verifikasi dokumen identik, deteksi perbedaan teks/visual, alur interaktif UI, dan mutation check.
+
 - **Dukungan Multi-Berkas (Batch) PDF to JPG**:
   - Dukungan penambahan lebih dari satu berkas PDF secara bersamaan via dropzone, drag-and-drop layar penuh, maupun tombol Tambah Berkas Lagi (`#addMoreBtn`).
   - Pemrosesan batch berurutan dengan kalkulasi persentase kemajuan agregat dan label nama dokumen aktif.

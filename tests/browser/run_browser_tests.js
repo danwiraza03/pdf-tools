@@ -34,6 +34,7 @@ const { runRedactPageSuite } = require('./test_redact_page');
 const { runMergeLoadingStateSuite } = require('./test_merge_loading_state');
 const { runProtectedInputsAllPagesSuite } = require('./test_protected_inputs_all_pages');
 const { runCropPdfSuite } = require('./test_crop_pdf');
+const { runComparePdfSuite } = require('./test_compare_pdf');
 
 const TEST_PORT = 8765;
 const BASE_URL = `http://127.0.0.1:${TEST_PORT}`;
@@ -396,6 +397,13 @@ async function main() {
         name: 'Crop PDF Core Engine & Touch UI Suite',
         run: async () => {
           await runCropPdfSuite(browser, BASE_URL);
+        }
+      },
+      {
+        id: 'comparepdf',
+        name: 'Compare PDF Core Engine & Interactive UI Suite',
+        run: async () => {
+          await runComparePdfSuite(browser, BASE_URL);
         }
       }
     ];

@@ -194,6 +194,9 @@ document.addEventListener('DOMContentLoaded', function () {
             <a href="${pagesUrl}batch.html" class="mega-item-link">
               <span class="mega-item-icon icon-batch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></span> <span data-i18n="tool.batch">Batch Processing</span>
             </a>
+            <a href="${pagesUrl}compare.html" class="mega-item-link">
+              <span class="mega-item-icon" style="color: #7C3AED;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="12" x2="12" y2="18"/></svg></span> <span data-i18n="tool.compare">Compare PDF</span>
+            </a>
           </div>
         </div>
       `;
@@ -443,6 +446,10 @@ document.addEventListener('DOMContentLoaded', function () {
       'batch.html': {
         color: '#0D9488',
         svg: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`
+      },
+      'compare.html': {
+        color: '#7C3AED',
+        svg: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>`
       }
     };
 
@@ -527,6 +534,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <a href="${pagesUrl}ocr.html" class="mobile-nav-link" data-i18n="mobile_nav.ocr">OCR PDF</a>
             <a href="${pagesUrl}form-fill.html" class="mobile-nav-link" data-i18n="mobile_nav.form_fill">Fill Forms</a>
             <a href="${pagesUrl}batch.html" class="mobile-nav-link" data-i18n="mobile_nav.batch">Batch Processing</a>
+            <a href="${pagesUrl}compare.html" class="mobile-nav-link" data-i18n="mobile_nav.compare">Compare PDF</a>
             <div class="mobile-nav-divider"></div>
             <a href="${pagesUrl}viewer.html" class="mobile-nav-link mobile-nav-studio" data-i18n="mobile_nav.studio">Edit PDF</a>
           </nav>
@@ -592,6 +600,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'sign.html': 'Digitally sign PDF documents with drawn, typed, or uploaded signatures. 100% offline.',
       'form-fill.html': 'Fill interactive PDF form fields directly in your browser. No upload needed.',
       'batch.html': 'Batch process multiple PDF files at once — compress, watermark, rotate, and more.',
+      'compare.html': 'Compare two versions of a PDF document side-by-side or overlaid to detect visual and textual differences 100% offline.',
       'viewer.html': 'PDF Studio — Full-featured PDF editor with watermark, compress, crop, and more tools built-in.'
     };
 

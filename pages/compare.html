@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" class="tool-page-compare light-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Compare PDF — Visual & Text Document Comparison 100% Offline</title>
+  <meta name="description" content="Compare two versions of a PDF document side-by-side or overlaid to detect visual and textual differences 100% offline in your browser.">
+  <link rel="canonical" href="https://danwiraza03.github.io/pdf-tools/pages/compare.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PDF Tools">
+  <meta property="og:title" content="Compare PDF — Visual & Text Document Comparison 100% Offline">
+  <meta property="og:description" content="Compare two versions of a PDF document side-by-side or overlaid to detect visual and textual differences 100% offline in your browser.">
+  <meta property="og:url" content="https://danwiraza03.github.io/pdf-tools/pages/compare.html">
+  <meta property="og:image" content="https://danwiraza03.github.io/pdf-tools/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compare PDF — Visual & Text Document Comparison 100% Offline">
+  <meta name="twitter:description" content="Compare two versions of a PDF document side-by-side or overlaid to detect visual and textual differences 100% offline in your browser.">
+  <meta name="twitter:image" content="https://danwiraza03.github.io/pdf-tools/assets/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="../icon.svg">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/tool.css">
+  <style>
+    :root { --tool-color: #7C3AED; }
+    .tool-workspace {
+      animation: none;
+    }
+    .compare-dual-dropzone {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: var(--space-md) 0;
+    }
+    @media (max-width: 768px) {
+      .compare-dual-dropzone {
+        grid-template-columns: 1fr;
+      }
+    }
+    .compare-slot {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--radius-lg, 16px);
+      padding: 24px 18px;
+      background: var(--bg-card);
+      text-align: center;
+      transition: all var(--transition-fast, 0.15s ease);
+      cursor: pointer;
+      position: relative;
+    }
+    .compare-slot:hover, .compare-slot.drag-over {
+      border-color: var(--tool-color);
+      background: color-mix(in srgb, var(--tool-color) 4%, var(--bg-card));
+    }
+    .compare-slot.has-file {
+      border-style: solid;
+      border-color: var(--tool-color);
+    }
+    .compare-slot-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: #6D28D9;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .compare-slot-tag.tag-b {
+      background: #0E7490;
+      color: #ffffff;
+    }
+    .compare-file-info {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-all;
+    }
+    .compare-file-meta {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+    .compare-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md, 12px);
+      margin-bottom: 20px;
+    }
+    .compare-mode-tabs {
+      display: inline-flex;
+      background: var(--bg-stage, #e2e8f0);
+      padding: 3px;
+      border-radius: var(--radius-sm, 8px);
+      gap: 2px;
+    }
+    .compare-tab-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      font-family: inherit;
+      color: var(--text-secondary);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-tab-btn.active {
+      background: var(--bg-card, #ffffff);
+      color: var(--tool-color);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    .compare-stage {
+      background: var(--bg-stage, #e2e8f0);
+      border-radius: var(--radius-lg, 16px);
+      padding: 20px;
+      min-height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: auto;
+      border: 1px solid var(--border-color);
+    }
+    .side-by-side-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      width: 100%;
+      max-width: 1100px;
+    }
+    @media (max-width: 768px) {
+      .side-by-side-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+    .compare-pane {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-pane-header {
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-color);
+      background: color-mix(in srgb, var(--tool-color) 6%, var(--bg-card));
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .compare-canvas-box {
+      padding: 16px;
+      display: flex;
+      justify-content: center;
+      background: #525659;
+      min-height: 400px;
+      overflow: auto;
+    }
+    .compare-canvas-box canvas {
+      max-width: 100%;
+      height: auto;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      background: #ffffff;
+    }
+    .overlay-stage-box {
+      position: relative;
+      display: inline-block;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.3);
+      background: #ffffff;
+    }
+    .overlay-stage-box canvas.canvas-b {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .diff-badge.identical {
+      background: rgba(16, 185, 129, 0.15);
+      color: #059669;
+    }
+    .diff-badge.different {
+      background: rgba(239, 68, 68, 0.15);
+      color: #dc2626;
+    }
+    .text-diff-list {
+      width: 100%;
+      max-width: 900px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+    }
+    .text-diff-row {
+      padding: 8px 14px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      gap: 12px;
+      word-break: break-word;
+    }
+    .text-diff-row.add {
+      background: rgba(16, 185, 129, 0.12);
+      color: #065f46;
+    }
+    .text-diff-row.remove {
+      background: rgba(239, 68, 68, 0.12);
+      color: #991b1b;
+    }
+    .text-diff-row.same {
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body class="tool-page-compare">
+  <a href="#main-content" class="skip-link" data-i18n="a11y.skip">Skip to content</a>
+  
+  <!-- Header -->
+  <header class="header" id="appHeader"></header>
+
+  <main id="main-content" class="main-content" tabindex="-1">
+    <div class="container">
+      <!-- 2. Tool Hero Section -->
+      <section class="tool-hero">
+        <div class="tool-hero-icon" style="background: var(--tool-color); box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+            <line x1="12" y1="12" x2="12" y2="18"/>
+          </svg>
+        </div>
+        <h1 data-i18n="tool.compare">Compare PDF</h1>
+        <p data-i18n="tool.compare.desc">Compare two PDF documents side-by-side or overlaid to inspect text and visual differences.</p>
+      </section>
+
+      <!-- 3. Tool Workspace Area -->
+      <div class="tool-workspace">
+        <!-- Main Dropzone Container -->
+        <div class="dropzone" id="dropzone" style="margin-bottom: 20px;">
+          <div class="dropzone-icon" style="color: var(--tool-color);">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/>
+              <path d="M12 12v9"/>
+              <path d="m16 16-4-4-4 4"/>
+            </svg>
+          </div>
+          <div class="dropzone-title" data-i18n="dropzone.title">Drop your PDF files here</div>
+          <div class="dropzone-subtitle" data-i18n="dropzone.subtitle.pdf">Select or drag both Document A and Document B</div>
+        </div>
+
+        <!-- Dual Slot Selectors -->
+        <div class="compare-dual-dropzone" id="dualDropzoneArea">
+          <!-- Document A -->
+          <div class="compare-slot" id="slotA" tabindex="0" role="button">
+            <span class="compare-slot-tag" data-i18n="compare.doc_a">Original Document (A)</span>
+            <div class="slot-prompt" id="slotPromptA">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--tool-color); margin-bottom: 8px;">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <div style="font-weight: 600; font-size: 0.95rem;" data-i18n="compare.drop_a">Choose Original PDF</div>
+            </div>
+            <div id="fileInfoA" style="display: none;">
+              <div class="compare-file-info" id="fileNameA">document_a.pdf</div>
+              <div class="compare-file-meta" id="fileMetaA">0 KB • 0 pages</div>
+            </div>
+            <input type="file" id="fileInputA" accept="application/pdf,.pdf" style="display: none;">
+          </div>
+
+          <!-- Document B -->
+          <div class="compare-slot" id="slotB" tabindex="0" role="button">
+            <span class="compare-slot-tag tag-b" data-i18n="compare.doc_b">Modified Document (B)</span>
+            <div class="slot-prompt" id="slotPromptB">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #06B6D4; margin-bottom: 8px;">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <div style="font-weight: 600; font-size: 0.95rem;" data-i18n="compare.drop_b">Choose Modified PDF</div>
+            </div>
+            <div id="fileInfoB" style="display: none;">
+              <div class="compare-file-info" id="fileNameB">document_b.pdf</div>
+              <div class="compare-file-meta" id="fileMetaB">0 KB • 0 pages</div>
+            </div>
+            <input type="file" id="fileInputB" accept="application/pdf,.pdf" style="display: none;">
+          </div>
+        </div>
+
+        <!-- Selected Files List & Hidden PageDrop Extra Input -->
+        <div id="fileList" class="file-list" style="display: none;"></div>
+        <input type="file" id="extraFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
+
+        <!-- 4. Compare Interactive Viewer Stage (Active when compared) -->
+        <div id="compareWorkspace" style="display: none; margin-top: 24px;">
+          <!-- Toolbar -->
+          <div class="compare-toolbar">
+            <!-- Mode Selector -->
+            <div class="compare-mode-tabs" role="tablist" aria-label="Comparison View Modes">
+              <button type="button" class="compare-tab-btn active" id="tabSideBySide" role="tab" aria-selected="true" data-mode="side">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="18" rx="1"/><rect x="13" y="3" width="8" height="18" rx="1"/></svg>
+                <span data-i18n="compare.mode_side">Side-by-Side</span>
+              </button>
+              <button type="button" class="compare-tab-btn" id="tabOverlay" role="tab" aria-selected="false" data-mode="overlay">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="14" height="16" rx="2"/><rect x="4" y="6" width="14" height="16" rx="2"/></svg>
+                <span data-i18n="compare.mode_overlay">Overlay</span>
+              </button>
+              <button type="button" class="compare-tab-btn" id="tabTextDiff" role="tab" aria-selected="false" data-mode="text">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="14" y2="12"/><line x1="4" y1="18" x2="18" y2="18"/></svg>
+                <span data-i18n="compare.mode_diff">Text Diff</span>
+              </button>
+            </div>
+
+            <!-- Page Navigator -->
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <button type="button" class="btn btn-sm btn-secondary" id="prevPageBtn" aria-label="Previous Page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              </button>
+              <span id="pageNavIndicator" style="font-size: 0.9rem; font-weight: 600; min-width: 90px; text-align: center;">Page 1 of 1</span>
+              <button type="button" class="btn btn-sm btn-secondary" id="nextPageBtn" aria-label="Next Page">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+
+            <!-- Difference Status Badge -->
+            <div id="diffBadge" class="diff-badge identical">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span id="diffBadgeText" data-i18n="compare.identical">Identical</span>
+            </div>
+          </div>
+
+          <!-- Overlay Slider Control (shown only when Overlay mode is active) -->
+          <div id="overlaySliderContainer" style="display: none; margin-bottom: 16px; padding: 10px 16px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: var(--radius-md); align-items: center; justify-content: space-between; gap: 14px;">
+            <span style="font-size: 0.85rem; font-weight: 600;" data-i18n="compare.opacity">Overlay Opacity:</span>
+            <div style="display: flex; align-items: center; gap: 10px; flex: 1; max-width: 320px;">
+              <span style="font-size: 0.75rem; color: var(--text-secondary);">Doc A</span>
+              <input type="range" id="overlayOpacityRange" min="0" max="100" value="50" style="flex: 1; cursor: pointer;">
+              <span style="font-size: 0.75rem; color: var(--text-secondary);">Doc B</span>
+            </div>
+            <span id="opacityValueText" style="font-size: 0.85rem; font-weight: 700; min-width: 45px; text-align: right;">50%</span>
+          </div>
+
+          <!-- Visual Stage -->
+          <div class="compare-stage" id="compareStage">
+            <!-- Mode 1: Side-by-Side View -->
+            <div class="side-by-side-wrap" id="sideBySideView">
+              <div class="compare-pane">
+                <div class="compare-pane-header">
+                  <span id="paneTitleA">Document A</span>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Original</span>
+                </div>
+                <div class="compare-canvas-box" id="canvasBoxA"></div>
+              </div>
+              <div class="compare-pane">
+                <div class="compare-pane-header">
+                  <span id="paneTitleB">Document B</span>
+                  <span style="font-size: 0.75rem; color: var(--text-secondary);">Modified</span>
+                </div>
+                <div class="compare-canvas-box" id="canvasBoxB"></div>
+              </div>
+            </div>
+
+            <!-- Mode 2: Overlay View -->
+            <div id="overlayView" style="display: none;">
+              <div class="overlay-stage-box" id="overlayBox"></div>
+            </div>
+
+            <!-- Mode 3: Text Diff View -->
+            <div id="textDiffView" style="display: none; width: 100%; display: flex; justify-content: center;">
+              <div class="text-diff-list" id="textDiffList"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div id="progressBar" class="progress-container">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text" data-i18n="action.processing">Processing...</div>
+        </div>
+
+        <!-- 6. Result Summary Area -->
+        <div id="resultArea" class="result-area">
+          <div class="result-icon" style="background: rgba(124, 58, 237, 0.15); color: #7C3AED;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <div class="result-title" data-i18n="result.compare_success">PDF comparison completed!</div>
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="result-stat-value" id="statTotalPages" style="color: var(--tool-color);">0</div>
+              <div class="result-stat-label" data-i18n="result.pages">Total Pages</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value" id="statDiffPages" style="color: #EF4444;">0</div>
+              <div class="result-stat-label">Differences Found</div>
+            </div>
+            <div class="result-stat">
+              <div class="result-stat-value" id="statSimilarity" style="color: #10B981;">100%</div>
+              <div class="result-stat-label" data-i18n="compare.similarity">Similarity</div>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; justify-content: center; margin: 24px 0; flex-wrap: wrap;">
+            <button id="downloadReportBtn" class="btn btn-primary btn-lg" data-i18n="compare.download_report">Download Diff Report</button>
+            <button id="openStudioBtn" class="btn btn-secondary btn-lg" style="display: inline-flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+              <span data-i18n="action.open_studio">Open in PDF Studio</span>
+            </button>
+            <button id="resetBtn" class="btn btn-secondary btn-lg" data-i18n="compare.reset">Compare Other Files</button>
+          </div>
+        </div>
+
+        <!-- 5. Action Bar -->
+        <div id="actionBar" class="action-bar">
+          <button id="compareBtn" class="btn btn-primary btn-lg" disabled data-i18n="compare.btn_compare">Compare Documents</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p data-i18n="footer.text">PDF Tools — All processing is done locally in your browser.</p>
+    </div>
+  </footer>
+
+  <!-- Libraries -->
+  <script src="../js/lib/pdf-lib.min.js"></script>
+  <script src="../js/lib/pdf.min.js"></script>
+  <script src="../js/lib/pdf.worker.min.js"></script>
+  <script src="../js/lib/FileSaver.min.js"></script>
+
+  <!-- App Core & Utils -->
+  <script src="../js/utils/i18n.js"></script>
+  <script src="../js/utils/file-utils.js"></script>
+  <script src="../js/components/modal.js"></script>
+  <script src="../js/core/pdf-protect.js"></script>
+  <script src="../js/utils/download.js"></script>
+  <script src="../js/components/toast.js"></script>
+  <script src="../js/components/progress.js"></script>
+  <script src="../js/components/pdf-preview.js"></script>
+  <script src="../js/components/dropzone.js"></script>
+  <script src="../js/components/file-list.js"></script>
+  <script src="../js/core/pdf-compare.js"></script>
+  <script src="../js/components/header.js"></script>
+  <script src="../js/components/page-drop.js"></script>
+  <script src="../js/app.js"></script>
+  <script src="../js/pages/compare.js"></script>
+</body>
+</html>

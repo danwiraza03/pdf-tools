@@ -364,6 +364,18 @@ const TOOL_PAGES = [
       }, name, { timeout: 6000 });
     }
   },
+  {
+    path: 'pages/compare.html',
+    mode: 'multi',
+    fileType: 'pdf',
+    inputSelector: '#dropzone input[type="file"], #extraFileInput',
+    verifyInitial: async (page) => {
+      await page.waitForFunction(() => document.querySelector('#slotA').classList.contains('has-file'), { timeout: 6000 });
+    },
+    verifyMultiAdded: async (page) => {
+      await page.waitForFunction(() => document.querySelector('#slotB').classList.contains('has-file'), { timeout: 6000 });
+    }
+  },
 ];
 
 async function runPageDropSuite(browser, baseUrl) {
