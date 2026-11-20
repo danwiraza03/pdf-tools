@@ -6,6 +6,11 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Dukungan Multi-Berkas (Batch) PDF to JPG**:
+  - Dukungan penambahan lebih dari satu berkas PDF secara bersamaan via dropzone, drag-and-drop layar penuh, maupun tombol Tambah Berkas Lagi (`#addMoreBtn`).
+  - Pemrosesan batch berurutan dengan kalkulasi persentase kemajuan agregat dan label nama dokumen aktif.
+  - Kartu pratinjau hasil dilengkapi nama berkas asal pada tiap halaman dan pengunduhan ZIP terpadu dengan penamaan anti-tabrakan (`filename_page_X.jpg`).
+
 - **Peningkatan Kontrol & Antarmuka Crop PDF**:
   - Kolom input angka margin interaktif (Atas, Kanan, Bawah, Kiri) dengan pilihan satuan milimeter (`mm`) dan persentase (`%`) yang tersinkronisasi langsung dua arah dengan kotak potong visual.
   - Dukungan tombol panah keyboard (`ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight` beserta pengubah `Shift`) untuk menggeser kotak potong secara presisi.

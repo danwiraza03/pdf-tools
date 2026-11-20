@@ -126,6 +126,9 @@
         <!-- Selected File -->
         <div id="fileList" class="file-list"></div>
 
+        <!-- Add More Button -->
+        <button id="addMoreBtn" class="add-more-btn" style="display: none; margin-top: 12px;" data-i18n="action.add_more">+ Add more files</button>
+
         <!-- Options Panel -->
         <div id="optionsPanel" class="options-panel" style="display: none;">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
@@ -199,6 +202,9 @@
       <p data-i18n="footer.text">PDF Tools — All processing is done locally in your browser.</p>
     </div>
   </footer>
+
+  <!-- Hidden file input for "Add More" button -->
+  <input type="file" id="extraFileInput" accept="application/pdf,.pdf" multiple style="display: none;">
 
   <!-- Libraries -->
   <script src="../js/lib/pdf-lib.min.js"></script>

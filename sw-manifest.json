@@ -1,12 +1,12 @@
 {
-  "version": "pdf-tools-v8cfb8ea369",
+  "version": "pdf-tools-ve5a3322978",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "8cfb8ea36918272a4f2254e75322b75e8600ed5ea7e470489bd9ff425d12446f",
+  "compositeHash": "e5a3322978a343caa0c6952bf75a2201529e3cb42c2c4e27ab6d8cdd0222a0df",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-09T03:38:39.927Z",
+  "builtAt": "2026-11-20T08:35:59.907Z",
   "totalFiles": 84,
-  "totalBytes": 3778942,
-  "totalMB": "3.60",
+  "totalBytes": 3781810,
+  "totalMB": "3.61",
   "files": [
     {
       "url": "./css/home.css",
@@ -20,8 +20,8 @@
     },
     {
       "url": "./css/tool.css",
-      "size": 57506,
-      "hash": "48b02378ca8b"
+      "size": 57623,
+      "hash": "8016b48eb347"
     },
     {
       "url": "./fonts/inter-latin-400-normal.woff2",
@@ -270,8 +270,8 @@
     },
     {
       "url": "./js/pages/pdf-to-jpg.js",
-      "size": 6947,
-      "hash": "f8dcd9f72ed3"
+      "size": 9360,
+      "hash": "df9a4e138001"
     },
     {
       "url": "./js/pages/protect.js",
@@ -385,8 +385,8 @@
     },
     {
       "url": "./pages/pdf-to-jpg.html",
-      "size": 10679,
-      "hash": "ec059471934a"
+      "size": 11017,
+      "hash": "b3bddb51cca4"
     },
     {
       "url": "./pages/protect.html",

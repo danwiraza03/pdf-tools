@@ -118,6 +118,65 @@ async function runSkippedToolsTests(browser, baseUrl) {
     assert(imgResult.hasNonWhiteText, 'Text area in converted JPEG must NOT be pure white');
     console.log(`  ✓ Area teks pada gambar hasil terbukti TIDAK putih polos (${imgResult.nonWhitePixels} piksel teks terdeteksi).`);
 
+    // Verify multi-file conversion flow on PDF to JPG page UI
+    console.log('  Testing multi-file PDF to JPG UI workflow...');
+    const multiUiResult = await page.evaluate(async ({ base64 }) => {
+      const bin = atob(base64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const file1 = new File([bytes], 'doc1.pdf', { type: 'application/pdf' });
+      const file2 = new File([bytes], 'doc2.pdf', { type: 'application/pdf' });
+
+      const extraInput = document.getElementById('extraFileInput');
+      const dataTransfer = new DataTransfer();
+      dataTransfer.items.add(file1);
+      dataTransfer.items.add(file2);
+      extraInput.files = dataTransfer.files;
+      extraInput.dispatchEvent(new Event('change', { bubbles: true }));
+
+      // Wait a moment for FileList to process both files
+      await new Promise(r => setTimeout(r, 400));
+
+      const fileItemCount = document.querySelectorAll('#fileList .file-item').length;
+      const convertBtnText = document.getElementById('convertBtn').textContent;
+      const addMoreVisible = document.getElementById('addMoreBtn').style.display !== 'none';
+
+      // Trigger conversion
+      document.getElementById('convertBtn').click();
+
+      // Wait for resultArea to become active
+      await new Promise((resolve, reject) => {
+        const start = Date.now();
+        const check = () => {
+          if (document.getElementById('resultArea').classList.contains('active')) {
+            resolve();
+          } else if (Date.now() - start > 10000) {
+            reject(new Error('Timeout waiting for resultArea in multi-file conversion'));
+          } else {
+            setTimeout(check, 100);
+          }
+        };
+        check();
+      });
+
+      const cards = document.querySelectorAll('#imagePreviewGrid .image-preview-card').length;
+      const resPageCount = document.getElementById('resPageCount').textContent;
+
+      return {
+        fileItemCount,
+        convertBtnText,
+        addMoreVisible,
+        cards,
+        resPageCount
+      };
+    }, { base64: Buffer.from(pdfToImgBytes).toString('base64') });
+
+    assert.strictEqual(multiUiResult.fileItemCount, 2, 'FileList must contain 2 files');
+    assert(multiUiResult.addMoreVisible, 'Add More button must be visible when files are present');
+    assert.strictEqual(multiUiResult.cards, 2, 'Result grid must display 2 image cards from 2 files');
+    assert.strictEqual(multiUiResult.resPageCount, '2', 'Result count must indicate 2 images generated');
+    console.log('  ✓ Multi-file PDF to JPG UI workflow verified: 2 berkas diproses menjadi 2 kartu gambar.');
+
     // -----------------------------------------------------------------------
     // 2. PDF to Grayscale (Pre-check input is color, verify result pixels R=G=B)
     // -----------------------------------------------------------------------

@@ -300,20 +300,14 @@ const TOOL_PAGES = [
   },
   {
     path: 'pages/pdf-to-jpg.html',
-    mode: 'single',
+    mode: 'multi',
     fileType: 'pdf',
-    inputSelector: '#dropzone input[type="file"]',
-    verifyInitial: async (page, name) => {
-      await page.waitForFunction((n) => {
-        const lbl = document.querySelector('#fileList .file-item-name');
-        return lbl && lbl.textContent.includes(n);
-      }, name, { timeout: 6000 });
+    inputSelector: '#dropzone input[type="file"], #extraFileInput',
+    verifyInitial: async (page) => {
+      await page.waitForFunction(() => document.querySelectorAll('#fileList .file-item').length === 1, { timeout: 6000 });
     },
-    verifySingleReplaced: async (page, name) => {
-      await page.waitForFunction((n) => {
-        const lbl = document.querySelector('#fileList .file-item-name');
-        return lbl && lbl.textContent.includes(n);
-      }, name, { timeout: 6000 });
+    verifyMultiAdded: async (page) => {
+      await page.waitForFunction(() => document.querySelectorAll('#fileList .file-item').length >= 2, { timeout: 6000 });
     }
   },
   {
