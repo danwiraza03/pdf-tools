@@ -6,6 +6,15 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Halaman Mandiri Extract Images (`pages/extract-images.html`)**:
+  - Halaman mandiri 6 bagian untuk mengekstrak seluruh gambar raster tertanam dari dokumen PDF 100% offline di peramban.
+  - Galeri pratinjau thumbnail interaktif dengan informasi resolusi dimensi asli, format (PNG/JPEG), dan estimasi ukuran berkas.
+  - Kontrol seleksi fleksibel: Pilih Semua, Batal Semua, centang per gambar, dan unduh satuan langsung.
+  - Pengemasan ZIP otomatis terkompresi tanpa re-encode untuk menjaga kualitas gambar asli.
+  - Deteksi status dokumen tanpa gambar raster dengan tampilan empty state informatif.
+  - Pendaftaran lengkap di 6 saluran navigasi (Beranda, Mega Menu, Mobile Drawer, Palet Perintah, Sitemap XML, dan Precache Service Worker).
+  - Rangkaian pengujian browser Playwright `tests/browser/test_extract_images.js` memvalidasi ekstraksi multi-gambar, seleksi UI, pembuatan ZIP, empty state, dan mutation check.
+
 - **Halaman Mandiri Compare PDF (`pages/compare.html`)**:
   - Halaman mandiri 6 bagian untuk membandingkan dua versi dokumen PDF secara 100% offline di peramban.
   - Tiga mode tampilan perbandingan: Berdampingan (Side-by-Side) dengan sinkronisasi halaman, Tumpang Tindih (Overlay) dengan slider transparansi opasitas, dan Daftar Perubahan Teks (Text Diff) baris per baris.

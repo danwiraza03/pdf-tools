@@ -72,6 +72,7 @@ PDFTools.Toast = (function () {
     error: function (msg, dur) { show(msg, 'error', dur); },
     warning: function (msg, dur) { show(msg, 'warning', dur); },
     info: function (msg, dur) { show(msg, 'info', dur); },
+    show: function (msg, type, dur) { show(msg, type || 'info', dur); },
     action: function (msg, actionText, onAction, dur) {
       show(msg, 'info', dur !== undefined ? dur : 0, { text: actionText, onClick: onAction });
     }

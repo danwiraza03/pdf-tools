@@ -328,6 +328,20 @@
       descKey: 'tool.compare.desc',
       icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>',
       keywords: ['compare', 'diff', 'bandingkan', 'beda', 'perbedaan', 'revisi', 'overlay', 'side-by-side']
+    },
+    {
+      id: 'extract-images',
+      name: 'Extract Images',
+      nameKey: 'tool.extract_images',
+      file: 'extract-images.html',
+      color: '#0EA5E9',
+      category: 'Convert',
+      categoryGroup: 'convert',
+      badge: 'Export ZIP',
+      desc: 'Ekstrak seluruh gambar raster tertanam dari dokumen PDF dalam resolusi asli 100% offline.',
+      descKey: 'tool.extract_images.desc',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+      keywords: ['extract', 'images', 'gambar', 'foto', 'raster', 'xobject', 'png', 'jpg', 'jpeg', 'zip']
     }
   ];
 
@@ -336,15 +350,16 @@
 
   // Convert menu items (subset of TOOLS_DATA)
   const CONVERT_TOOL_IDS = [
-'pdf-to-jpg',
+    'pdf-to-jpg',
     'jpg-to-pdf',
-];
+    'extract-images'
+  ];
 
   // Mega menu structure configuration
   const MEGA_COLUMNS = [
     { title: 'ORGANIZE PDF', titleKey: 'mega.organize', toolIds: ['merge', 'split', 'remove-pages', 'reorder', 'rotate', 'crop'] },
     { title: 'OPTIMIZE PDF', titleKey: 'mega.optimize', toolIds: ['compress', 'ocr', 'grayscale', 'flatten', 'protect', 'redact'] },
-    { title: 'CONVERT PDF', titleKey: 'mega.convert', toolIds: ['jpg-to-pdf', 'pdf-to-jpg'] },
+    { title: 'CONVERT PDF', titleKey: 'mega.convert', toolIds: ['jpg-to-pdf', 'pdf-to-jpg', 'extract-images'] },
     { title: 'EDIT PDF', titleKey: 'mega.edit', toolIds: ['studio', 'page-number', 'watermark', 'sign', 'form-fill', 'crop', 'batch', 'compare'] }
   ];
 

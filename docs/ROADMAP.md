@@ -31,7 +31,7 @@
 | 9. Content Security Policy (CSP Ketat & Tanpa Unsafe-Eval) | **Selesai** | `tests/check_csp_presence.js`, `tests/browser/test_csp.js`, `isEvalSupported: false` |
 | **Peta Jalan Lanjutan (Eks-Improvement Roadmap)** | | |
 | 1. Kelengkapan i18n Homepage (23 Alat, Pills, Mega Menu) | **Selesai** | `tests/check_i18n_homepage.js`, `index.html`, `js/utils/i18n.js` |
-| 2. Halaman Mandiri Mesin Editor (Redact, Compare, Extract) | **Sebagian** | Redact PDF (`pages/redact.html`) dan Compare PDF (`pages/compare.html`) selesai; Extract dijadwalkan berikutnya |
+| 2. Halaman Mandiri Mesin Editor (Redact, Compare, Extract) | **Selesai** | Redact PDF (`pages/redact.html`), Compare PDF (`pages/compare.html`), dan Extract Images (`pages/extract-images.html`) selesai dengan engine mandiri dan browser test |
 | 2b. Pemulihan & Modernisasi Crop PDF | **Selesai** | `pages/crop.html`, input margin mm/%, arrow keys, range scope, auto-trim, guard test `tests/test_menu_guard.js`, browser suite `tests/browser/test_crop_pdf.js` |
 | 3. Kompresi yang Mempertahankan Teks (Mode Seimbang) | **Selesai** | Mode Seimbang dengan downsampling JPEG stream selesai |
 | 4. Web Worker untuk Pemrosesan pdf-lib | **Belum** | Profiling memori/UI thread menunggu pengujian performa mobile lanjutan |

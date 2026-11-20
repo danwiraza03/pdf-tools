@@ -1,12 +1,12 @@
 {
-  "version": "pdf-tools-v37e50761a0",
+  "version": "pdf-tools-vc0349fa3ab",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "37e50761a00eaabfe37349e5305f5c94772c52d861a9e99b80261fca045fba78",
+  "compositeHash": "c0349fa3abc38fbfe017cea6b382d4cf8f2b739ba04206c11af6935405fb17a9",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-20T09:04:25.698Z",
-  "totalFiles": 87,
-  "totalBytes": 3836880,
-  "totalMB": "3.66",
+  "builtAt": "2026-11-20T09:49:17.958Z",
+  "totalFiles": 90,
+  "totalBytes": 3885630,
+  "totalMB": "3.71",
   "files": [
     {
       "url": "./css/home.css",
@@ -65,13 +65,13 @@
     },
     {
       "url": "./index.html",
-      "size": 40095,
-      "hash": "460c72bd7d6d"
+      "size": 41009,
+      "hash": "89a4a67d9bbe"
     },
     {
       "url": "./js/app.js",
-      "size": 56658,
-      "hash": "91fbf9e8328c"
+      "size": 57781,
+      "hash": "f1d111197acd"
     },
     {
       "url": "./js/components/dropzone.js",
@@ -80,8 +80,8 @@
     },
     {
       "url": "./js/components/header.js",
-      "size": 44726,
-      "hash": "0dcaa9693210"
+      "size": 45577,
+      "hash": "e64a827d41e9"
     },
     {
       "url": "./js/components/modal.js",
@@ -95,8 +95,8 @@
     },
     {
       "url": "./js/components/toast.js",
-      "size": 3443,
-      "hash": "c8688ece343a"
+      "size": 3516,
+      "hash": "52c76ceae657"
     },
     {
       "url": "./js/core/jpg-to-pdf.js",
@@ -122,6 +122,11 @@
       "url": "./js/core/pdf-crop.js",
       "size": 7741,
       "hash": "00dfb82157df"
+    },
+    {
+      "url": "./js/core/pdf-extract-images.js",
+      "size": 10799,
+      "hash": "eeac48f6832d"
     },
     {
       "url": "./js/core/pdf-flatten.js",
@@ -244,6 +249,11 @@
       "hash": "75b9e7361414"
     },
     {
+      "url": "./js/pages/extract-images.js",
+      "size": 16802,
+      "hash": "ce99f406c6a0"
+    },
+    {
       "url": "./js/pages/flatten.js",
       "size": 10816,
       "hash": "67468bdde7b8"
@@ -335,8 +345,8 @@
     },
     {
       "url": "./js/utils/i18n.js",
-      "size": 97966,
-      "hash": "2190f1ae2ff1"
+      "size": 99605,
+      "hash": "9190c6ef2849"
     },
     {
       "url": "./manifest.json",
@@ -362,6 +372,11 @@
       "url": "./pages/crop.html",
       "size": 27571,
       "hash": "74bec67c1f79"
+    },
+    {
+      "url": "./pages/extract-images.html",
+      "size": 16549,
+      "hash": "2955a02e26c6"
     },
     {
       "url": "./pages/flatten.html",

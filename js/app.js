@@ -140,6 +140,9 @@ document.addEventListener('DOMContentLoaded', function () {
             <a href="${pagesUrl}pdf-to-jpg.html" class="mega-item-link">
               <span class="mega-item-icon icon-pdf-jpg"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span> <span data-i18n="tool.pdf_jpg">PDF to JPG</span>
             </a>
+            <a href="${pagesUrl}extract-images.html" class="mega-item-link">
+              <span class="mega-item-icon" style="color: #0EA5E9;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span> <span data-i18n="tool.extract_images">Extract Images</span>
+            </a>
           </div>
 
           <!-- 4. EDIT PDF -->
@@ -450,6 +453,10 @@ document.addEventListener('DOMContentLoaded', function () {
       'compare.html': {
         color: '#7C3AED',
         svg: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="12" y1="12" x2="12" y2="18"/></svg>`
+      },
+      'extract-images.html': {
+        color: '#0EA5E9',
+        svg: `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>`
       }
     };
 
@@ -535,6 +542,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <a href="${pagesUrl}form-fill.html" class="mobile-nav-link" data-i18n="mobile_nav.form_fill">Fill Forms</a>
             <a href="${pagesUrl}batch.html" class="mobile-nav-link" data-i18n="mobile_nav.batch">Batch Processing</a>
             <a href="${pagesUrl}compare.html" class="mobile-nav-link" data-i18n="mobile_nav.compare">Compare PDF</a>
+            <a href="${pagesUrl}extract-images.html" class="mobile-nav-link" data-i18n="mobile_nav.extract_images">Extract Images</a>
             <div class="mobile-nav-divider"></div>
             <a href="${pagesUrl}viewer.html" class="mobile-nav-link mobile-nav-studio" data-i18n="mobile_nav.studio">Edit PDF</a>
           </nav>
@@ -601,6 +609,7 @@ document.addEventListener('DOMContentLoaded', function () {
       'form-fill.html': 'Fill interactive PDF form fields directly in your browser. No upload needed.',
       'batch.html': 'Batch process multiple PDF files at once — compress, watermark, rotate, and more.',
       'compare.html': 'Compare two versions of a PDF document side-by-side or overlaid to detect visual and textual differences 100% offline.',
+      'extract-images.html': 'Extract all embedded raster images from PDF files in original resolution offline.',
       'viewer.html': 'PDF Studio — Full-featured PDF editor with watermark, compress, crop, and more tools built-in.'
     };
 

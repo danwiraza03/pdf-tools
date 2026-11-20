@@ -252,6 +252,17 @@
       badge: 'Visual Diff',
       desc: 'Bandingkan dua dokumen PDF secara visual dan teks untuk melihat perbedaan revisi dokumen.',
       keywords: ['compare', 'diff', 'bandingkan', 'beda', 'perbedaan', 'revisi', 'overlay', 'side-by-side']
+    },
+    {
+      id: 'extract-images',
+      name: 'Extract Images',
+      category: 'Convert',
+      color: '#0EA5E9',
+      icon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>',
+      url: prefix + 'extract-images.html',
+      badge: 'Export ZIP',
+      desc: 'Ekstrak seluruh gambar raster tertanam dari dokumen PDF dalam resolusi asli 100% offline.',
+      keywords: ['extract', 'images', 'gambar', 'foto', 'raster', 'xobject', 'png', 'jpg', 'jpeg', 'zip']
     }
   ];
 
