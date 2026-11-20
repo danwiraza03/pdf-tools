@@ -33,6 +33,7 @@
 | 1. Kelengkapan i18n Homepage (23 Alat, Pills, Mega Menu) | **Selesai** | `tests/check_i18n_homepage.js`, `index.html`, `js/utils/i18n.js` |
 | 2. Halaman Mandiri Mesin Editor (Redact, Compare, Extract) | **Selesai** | Redact PDF (`pages/redact.html`), Compare PDF (`pages/compare.html`), dan Extract Images (`pages/extract-images.html`) selesai dengan engine mandiri dan browser test |
 | 2b. Pemulihan & Modernisasi Crop PDF | **Selesai** | `pages/crop.html`, input margin mm/%, arrow keys, range scope, auto-trim, guard test `tests/test_menu_guard.js`, browser suite `tests/browser/test_crop_pdf.js` |
+| 2c. Konsolidasi & Pembersihan Halaman Retired | **Selesai** | Halaman terpadu `pages/retired.html?tool=...` menggantikan 5 file pensiun terpisah dengan redirect minimal dan navigasi ramah |
 | 3. Kompresi yang Mempertahankan Teks (Mode Seimbang) | **Selesai** | Mode Seimbang dengan downsampling JPEG stream selesai |
 | 4. Web Worker untuk Pemrosesan pdf-lib | **Belum** | Profiling memori/UI thread menunggu pengujian performa mobile lanjutan |
 | 5. Konversi Baru yang Layak Offline | **Belum** | Prioritas menengah v1.3.0 (misal: PDF ke PPTX slide gambar) |

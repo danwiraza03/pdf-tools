@@ -376,6 +376,18 @@ const TOOL_PAGES = [
       await page.waitForFunction(() => document.querySelector('#slotB').classList.contains('has-file'), { timeout: 6000 });
     }
   },
+  {
+    path: 'pages/extract-images.html',
+    mode: 'single',
+    fileType: 'pdf',
+    inputSelector: '#dropzone input[type="file"]',
+    verifyInitial: async (page) => {
+      await page.waitForFunction(() => {
+        const ws = document.getElementById('workspace');
+        return ws && ws.style.display !== 'none';
+      }, { timeout: 6000 });
+    }
+  },
 ];
 
 async function runPageDropSuite(browser, baseUrl) {

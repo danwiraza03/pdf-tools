@@ -6,6 +6,11 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Konsolidasi Halaman Pensiun (`pages/retired.html`)**:
+  - Halaman pemberitahuan pensiun terpadu yang membaca parameter URL (`?tool=<nama>`) untuk menampilkan nama fitur dan badge secara dinamis.
+  - Penggantian 5 berkas HTML terpisah (`docx-to-pdf.html`, `pdf-to-docx.html`, `pdf-to-xlsx.html`, `xlsx-to-pdf.html`, `scan-pdf.html`) menjadi berkas pengalihan (redirect) minimal yang ramah bookmark pengguna lama dengan tetap mematuhi Content Security Policy (CSP).
+  - Mengurangi duplikasi kode dan kebisingan arsitektur di direktori `pages/`.
+
 - **Halaman Mandiri Extract Images (`pages/extract-images.html`)**:
   - Halaman mandiri 6 bagian untuk mengekstrak seluruh gambar raster tertanam dari dokumen PDF 100% offline di peramban.
   - Galeri pratinjau thumbnail interaktif dengan informasi resolusi dimensi asli, format (PNG/JPEG), dan estimasi ukuran berkas.
