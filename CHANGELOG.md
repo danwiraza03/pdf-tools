@@ -6,6 +6,23 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Modularisasi Arsitektur CSS (`css/*.css` & `scripts/build_css.js`)**:
+  - Pemecahan berkas CSS monolitik besar (`style.css` ~3.155 baris dan `tool.css` ~2.447 baris) menjadi 10 modul komponen yang terisolasi dan mudah dikelola:
+    - `css/tokens.css`: `@font-face` Inter lokal dan variabel tema design tokens (Light & Dark theme).
+    - `css/base.css`: CSS reset, typography, ambient mesh, utilitas umum, form controls, dan animasi.
+    - `css/header.css`: Navigasi global, logo, dropdown menu, mega menu, right controls, dan mobile drawer.
+    - `css/dropzone.css`: Styling area dropzone unggah berkas dan indikator interaksi hover/drag.
+    - `css/card.css`: Komponen kartu, daftar antrean berkas (`#fileList`), progress bar, dan kartu hasil.
+    - `css/modal.css`: Styling dialog modal terpadu berbasis Promise, toast notifications, dan palet perintah Ctrl+K.
+    - `css/footer.css`: Footer terpadu dan tautan legal.
+    - `css/responsive.css`: Breakpoint media queries terpusat dan target sentuh minimal 44x44px.
+    - `css/tool-layout.css`: Tata letak hero halaman alat, tata letak dua kolom responsif, dan banner informasi.
+    - `css/thumbnail.css`: Grid pratinjau thumbnail, pengatur halaman interaktif, efek tumpukan kertas dokumen, floating action pills, dan drop overlay layar penuh.
+  - Skrip penggabung otomatis ringan (`scripts/build_css.js`) yang memaketkan modul-modul ini ke dalam berkas rollup produksi `css/style.css` dan `css/tool.css` tanpa dependensi bundler eksternal.
+  - Mempertahankan kompatibilitas penuh 100% pada 28 halaman HTML tanpa request waterfall overhead di browser.
+  - Penambahan suite guard verifikasi `tests/test_css_modular.js` yang terintegrasi di `tests/run_all.js` (37/37 suite lulus).
+  - Pembaruan precache Service Worker (`sw-manifest.json` & `sw.js`) memuat seluruh modul CSS untuk keandalan offline 100%.
+
 - **Web Worker Khusus Operasi Berat PDF-Lib (`js/workers/pdf-worker.js`)**:
   - Offloading operasi berat `pdf-lib` (penggabungan/merge, enkripsi/protect, flattening, rotasi, dan penghapusan halaman) ke thread latar belakang Web Worker independen.
   - Mencegah UI freeze dan lag pada browser desktop dan perangkat mobile saat memproses dokumen besar (50-200+ halaman).

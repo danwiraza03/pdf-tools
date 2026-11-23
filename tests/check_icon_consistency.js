@@ -93,8 +93,15 @@ for (const tool of tools) {
 
 // Audit icon CSS classes in css/home.css and css/style.css
 console.log('\n--- CSS Tool Icon Classes Audit ---');
-const homeCss = fs.readFileSync(path.join(ROOT, 'css/home.css'), 'utf8');
-const styleCss = fs.readFileSync(path.join(ROOT, 'css/style.css'), 'utf8');
+function readCssWithImports(filePath) {
+  let content = fs.readFileSync(filePath, 'utf8');
+  return content.replace(/@import\s+(?:url\(['"]?([^'")]+)['"]?\)|['"]([^'"]+)['"]);/g, (_, p1, p2) => {
+    const subPath = path.resolve(path.dirname(filePath), p1 || p2);
+    return fs.existsSync(subPath) ? readCssWithImports(subPath) : '';
+  });
+}
+const homeCss = readCssWithImports(path.join(ROOT, 'css/home.css'));
+const styleCss = readCssWithImports(path.join(ROOT, 'css/style.css'));
 
 const classMap = {
   'page-number': 'icon-pagenum',

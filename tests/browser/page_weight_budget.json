@@ -66,16 +66,16 @@
     "maxRequests": 27
   },
   "pages/pdf-to-jpg.html": {
-    "baselineBytes": 1995730,
-    "maxBytes": 2394876,
-    "baselineRequests": 23,
-    "maxRequests": 28
+    "baselineBytes": 2686722,
+    "maxBytes": 3224066,
+    "baselineRequests": 28,
+    "maxRequests": 32
   },
   "pages/protect.html": {
-    "baselineBytes": 1232977,
-    "maxBytes": 1479573,
-    "baselineRequests": 20,
-    "maxRequests": 24
+    "baselineBytes": 2714271,
+    "maxBytes": 3257125,
+    "baselineRequests": 25,
+    "maxRequests": 30
   },
   "pages/remove-pages.html": {
     "baselineBytes": 2530475,

@@ -43,11 +43,12 @@
     }
 
     // Standard Dropzone initialization
-    if (dropzone && typeof PDFTools !== 'undefined' && PDFTools.DropZone) {
-      new PDFTools.DropZone(dropzone, {
+    if (typeof PDFTools !== 'undefined' && (PDFTools.Dropzone || PDFTools.DropZone)) {
+      const DropzoneClass = PDFTools.Dropzone || PDFTools.DropZone;
+      new DropzoneClass('dropzone', {
         accept: '.pdf,application/pdf',
         multiple: false,
-        onDrop: (files) => {
+        onFiles: (files) => {
           if (files && files.length > 0) {
             handleFile(files[0]);
           }

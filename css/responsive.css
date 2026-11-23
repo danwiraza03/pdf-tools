@@ -1,0 +1,396 @@
+/* --- Responsive --- */
+@media (max-width: 768px) {
+  :root {
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+    --space-3xl: 48px;
+    --space-4xl: 64px;
+  }
+
+  h1 { font-size: 1.75rem; }
+  h2 { font-size: 1.5rem; }
+  h3 { font-size: 1.25rem; }
+
+  .dropzone {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.5rem; }
+  
+  .result-stats {
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+}
+
+/* Consolidated Responsive Header Controls (Single Breakpoint <= 991px, Desktop >= 992px) */
+@media (max-width: 991px) {
+  .header-nav {
+    display: none !important;
+  }
+
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  .theme-toggle span {
+    display: none;
+  }
+
+  .theme-toggle svg {
+    margin-right: 0 !important;
+  }
+
+  .theme-toggle {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .lang-toggle {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 4px;
+    font-size: 0.78rem;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .nine-dots-btn {
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .header-controls {
+    gap: 8px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+  }
+
+  /* Robust Logo Font Handling: Logo text can shrink/ellipsis without hiding icon */
+  .app-logo,
+  .header-logo {
+    min-width: 0;
+    flex: 0 1 auto;
+    overflow: hidden;
+  }
+
+  .app-logo .logo-badge,
+  .header-logo .logo-icon {
+    flex-shrink: 0;
+  }
+
+  .app-logo .logo-title,
+  .header-logo .logo-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 0 1 auto;
+  }
+
+  .app-logo .logo-title span:first-child,
+  .header-logo .logo-title span:first-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+  }
+
+  .logo-status-dot {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .header-inner {
+    padding: 0 10px;
+    gap: 8px;
+    box-sizing: border-box;
+  }
+
+  .btn-header-studio {
+    display: none !important;
+  }
+
+  .header-controls {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 430px) {
+  .header-inner {
+    padding: 0 8px;
+    gap: 6px;
+    box-sizing: border-box;
+  }
+
+  .header-controls {
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .app-logo,
+  .header-logo {
+    gap: 6px;
+    font-size: 1.05rem;
+    min-width: 0;
+  }
+
+  .app-logo .logo-badge,
+  .header-logo .logo-icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .lang-toggle {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 4px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .header-inner {
+    padding: 0 6px;
+    gap: 4px;
+    box-sizing: border-box;
+  }
+
+  .app-logo,
+  .header-logo {
+    gap: 4px;
+    font-size: 0.95rem;
+  }
+
+  .app-logo .logo-badge,
+  .header-logo .logo-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  .header-controls {
+    gap: 3px;
+    flex-shrink: 0;
+  }
+}
+
+/* ============================================================
+   Touch Devices: 44x44px Minimum Touch Targets (pointer: coarse)
+   ============================================================ */
+@media (pointer: coarse) {
+  /* Header icons & controls: 44x44px touch targets without enlarging icons */
+  .theme-toggle,
+  .nine-dots-btn,
+  .mobile-menu-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+  }
+
+  .lang-toggle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    max-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Icons inside header buttons remain strictly 20x20px */
+  .theme-toggle svg,
+  .nine-dots-btn svg,
+  .mobile-menu-btn svg,
+  .lang-toggle svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  /* App logo & Header links & Breadcrumb */
+  .app-logo,
+  .header-logo,
+  .breadcrumb a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  .btn-header-studio {
+    min-height: 44px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mobile drawer links & close button */
+  .mobile-nav-link {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    box-sizing: border-box;
+  }
+
+  .mobile-nav-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+  }
+
+  /* Buttons & category pills */
+  .btn,
+  .btn-sm,
+  .btn-md,
+  .btn-lg,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .cat-pill-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  /* Form inputs & interactive labels */
+  input[type="text"],
+  input[type="number"],
+  input[type="password"],
+  input[type="search"],
+  input[type="email"],
+  select {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  /* File item handle & actions: 44x44px target with prominent 44x44px icon */
+  .file-item-handle {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--bg-surface-elevated, rgba(255, 255, 255, 0.08));
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    box-sizing: border-box;
+    cursor: grab;
+  }
+
+  .file-item-handle svg {
+    width: 44px !important;
+    height: 44px !important;
+    display: block;
+  }
+
+  .file-item-remove {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  /* Page card handle in reorder & previews: visible 44x44px grip on touch */
+  .page-card {
+    min-height: 44px;
+    touch-action: pan-y;
+  }
+
+  .page-card-handle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    box-sizing: border-box;
+  }
+
+  .page-card-handle svg {
+    width: 44px;
+    height: 44px;
+    stroke: #ffffff;
+    display: block;
+  }
+
+  /* Modal close & footer buttons */
+  .pdftools-modal-close {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .pdftools-modal-footer button {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
+

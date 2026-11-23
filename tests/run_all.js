@@ -39,7 +39,8 @@ const tests = [
   { name: 'Static Guard: Content Security Policy (CSP) Audit', file: 'check_csp_presence.js' },
   { name: 'Static Guard: Homepage & Header i18n Completeness Audit', file: 'check_i18n_homepage.js' },
   { name: 'Static Guard: Protected PDF (pdf-protect.js & modal.js) Presence Audit', file: 'check_protected_guard.js' },
-  { name: 'Static Guard: Menu & Discovery Channels Integrity Audit', file: 'test_menu_guard.js' }
+  { name: 'Static Guard: Menu & Discovery Channels Integrity Audit', file: 'test_menu_guard.js' },
+  { name: 'Static Guard: CSS Modularization & Import Hub Audit', file: 'test_css_modular.js' }
 ];
 
 console.log('========================================================================');

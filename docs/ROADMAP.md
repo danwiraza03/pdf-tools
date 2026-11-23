@@ -40,7 +40,7 @@
 | 6. PWA Manifest (Shortcuts, Screenshots, Bahasa) | **Selesai** | `manifest.json`, `tests/check_manifest_pwa.js`, screenshot desktop & mobile |
 | 7. Pengetatan CSP (Pelepasan 'unsafe-eval') | **Selesai** | Dilepas dari CSP meta di semua halaman dengan `isEvalSupported: false` |
 | 8. Test untuk Celah yang Belum Tertutup | **Sebagian** | Suite kartu Merge, Service Worker, CSP, PWA, dan i18n selesai |
-| 9. CSS Modularisasi & Minifikasi | **Belum** | Ukuran file CSS saat ini masih berada di bawah batas anggaran performa |
+| 9. CSS Modularisasi & Pengemasan Bersih | **Selesai** | Pemecahan ke 10 modul `css/*.css`, rollup builder `scripts/build_css.js`, dan static guard `tests/test_css_modular.js` lulus 36/36 assertions |
 | 10. Build Pipeline (Bundler) | **Belum** | Tidak disarankan dalam waktu dekat agar menjaga kesederhanaan static deployment |
 | 11. PDF Studio untuk Mobile | **Belum** | Membutuhkan perancangan gesture / pointer events terpisah (PDF Studio Lite) |
 | 12. Bahasa OCR Tambahan (Asia Tenggara) | **Belum** | Model bahasa saat ini berfokus pada ID dan EN untuk membatasi ukuran repositori |
@@ -165,13 +165,17 @@ flowchart TD
 4. **Bandingkan PDF Mandiri (`pages/compare.html`)**:
    - Membangun antarmuka mandiri 6 bagian untuk membandingkan dua dokumen PDF secara visual (side-by-side & overlay) dan teks, lengkap dengan laporan perbedaan.
    - *Status*: **Selesai**. Didukung engine `js/core/pdf-compare.js` dan browser test suite `tests/browser/test_compare_pdf.js`.
-4b. **Ekstrak Gambar**:
-   - Membangun antarmuka mandiri untuk `image-extractor.js`.
+4b. **Ekstrak Gambar Mandiri (`pages/extract-images.html`)**:
+   - Membangun antarmuka mandiri 6 bagian untuk `js/core/pdf-extract-images.js` dengan pratinjau thumbnail, seleksi fleksibel, dan unduhan ZIP.
+   - *Status*: **Selesai**. Lulus browser test suite `tests/browser/test_extract_images.js`.
 5. **Konversi Format Ringan**:
    - PDF ke Markdown (ekstraksi teks berstruktur) dan PDF ke slide PowerPoint gambar.
 6. **Web Worker untuk Operasi Berat pdf-lib**:
-   - Pemindahan kalkulasi pdf-lib ke worker latar belakang setelah profil performa menunjukkan kebutuhan mendesak.
-   - *Status*: **Belum**.
+   - Pemindahan kalkulasi pdf-lib ke worker latar belakang (`js/workers/pdf-worker.js`) dengan transferable buffer dan fallback transparan.
+   - *Status*: **Selesai**. Lulus browser test suite `tests/browser/test_pdf_worker.js`.
+6b. **CSS Modularisasi & Pengemasan Bersih**:
+   - Pemecahan berkas CSS monolitik ke dalam 10 modul terisolasi di `css/*.css` dan rollup builder `scripts/build_css.js`.
+   - *Status*: **Selesai**. Lulus static guard `tests/test_css_modular.js` (36 assertions) dan precache PWA.
 7. **Profil Test Cepat Browser (`npm run test:browser:quick`)**:
    - Menambahkan profil pengujian cepat yang melewati audit visual/header berat untuk iterasi pengembangan cepat (test browser penuh membutuhkan ~7 menit, terlama audit header mobile ~191s).
    - *Status*: **Selesai**. Tersedia via `npm run test:browser:quick` dengan durasi eksekusi cepat untuk memverifikasi fungsionalitas inti peramban.

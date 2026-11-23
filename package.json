@@ -15,6 +15,7 @@
     "test:mobile": "node tests/browser/test_mobile_audit.js",
     "test:sw": "node tests/browser/test_service_worker.js",
     "test:csp": "node tests/browser/test_csp.js",
+    "build:css": "node scripts/build_css.js",
     "build:sw": "node scripts/build_sw_manifest.js"
   },
   "devDependencies": {

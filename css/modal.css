@@ -1,0 +1,560 @@
+/* --- Toast Notifications --- */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: var(--z-toast);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.toast {
+  padding: var(--space-md) var(--space-lg);
+  border-radius: var(--radius-md);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(20px);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  animation: toastSlideIn 0.3s ease-out;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  max-width: 400px;
+}
+
+.toast.toast-out {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+.toast-success { border-left: 3px solid #8FBC5D; }
+.toast-error { border-left: 3px solid #E74C3C; }
+.toast-info { border-left: 3px solid #4A90D9; }
+
+@keyframes toastSlideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes toastSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100px); }
+}
+
+/* Modal Overlay */
+.cmd-palette-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 16, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 999999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 20px 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmd-palette-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Modal Box */
+.cmd-palette-modal {
+  width: 100%;
+  max-width: 680px;
+  background: var(--bg-card, #141c2e);
+  border: 1px solid var(--border-color-hover, rgba(255, 255, 255, 0.18));
+  border-radius: 16px;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transform: translateY(-20px) scale(0.98);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cmd-palette-overlay.active .cmd-palette-modal {
+  transform: translateY(0) scale(1);
+}
+
+/* Search Bar */
+.cmd-palette-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  background: var(--bg-surface, #111827);
+}
+
+.cmd-palette-search-icon {
+  font-size: 1.25rem;
+  opacity: 0.8;
+}
+
+.cmd-palette-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 1.05rem;
+  color: var(--text-primary, #f8fafc);
+  font-family: inherit;
+}
+
+.cmd-palette-input::placeholder {
+  color: var(--text-muted, #64748b);
+}
+
+.cmd-palette-badge-esc {
+  font-size: 0.75rem;
+  background: var(--bg-surface-elevated, rgba(255, 255, 255, 0.08));
+  color: var(--text-muted, #94a3b8);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+}
+
+/* Drag Banner */
+.cmd-palette-drag-banner {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.2));
+  border-bottom: 1px dashed rgba(99, 102, 241, 0.4);
+  padding: 12px 20px;
+  animation: pulse-border 2s infinite;
+}
+
+.cmd-drag-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.9rem;
+  color: var(--text-primary, #f8fafc);
+}
+
+.cmd-drag-banner-content strong {
+  color: #a5b4fc;
+}
+
+.cmd-drag-banner-content p {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #cbd5e1);
+  margin-top: 2px;
+}
+
+/* Items List */
+.cmd-palette-list-wrapper {
+  max-height: 420px;
+  overflow-y: auto;
+  padding: 10px;
+}
+
+.cmd-palette-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cmd-palette-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: 1px solid transparent;
+}
+
+.cmd-palette-item:hover,
+.cmd-palette-item.selected {
+  background: var(--bg-surface-elevated, rgba(255, 255, 255, 0.07));
+  border-color: var(--border-color-hover, rgba(255, 255, 255, 0.15));
+}
+
+.cmd-palette-item.dragover {
+  background: rgba(99, 102, 241, 0.25) !important;
+  border-color: #6366f1 !important;
+  transform: scale(1.01);
+}
+
+.cmd-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.cmd-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.cmd-item-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.cmd-item-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary, #f8fafc);
+}
+
+.cmd-item-category {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.cmd-item-badge {
+  font-size: 0.68rem;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--text-muted, #94a3b8);
+}
+
+.cmd-item-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary, #94a3b8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cmd-item-action {
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.15s ease;
+  color: var(--text-muted, #94a3b8);
+}
+
+.cmd-palette-item:hover .cmd-item-action,
+.cmd-palette-item.selected .cmd-item-action {
+  opacity: 1;
+  transform: translateX(0);
+  color: var(--text-primary, #f8fafc);
+}
+
+/* Drop target indicator inside item */
+.cmd-item-drop-target {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(99, 102, 241, 0.95);
+  color: white;
+  border-radius: 10px;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.cmd-palette-item.dragover .cmd-item-drop-target {
+  display: flex;
+}
+
+/* Empty State */
+.cmd-palette-empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--text-muted, #94a3b8);
+}
+
+.cmd-empty-icon {
+  font-size: 2.5rem;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.cmd-palette-empty p {
+  font-size: 0.95rem;
+  color: var(--text-secondary, #cbd5e1);
+  margin-bottom: 4px;
+}
+
+.cmd-palette-empty small {
+  font-size: 0.8rem;
+  color: var(--text-muted, #64748b);
+}
+
+/* Footer */
+.cmd-palette-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--bg-surface, #111827);
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.08));
+  font-size: 0.78rem;
+  color: var(--text-muted, #94a3b8);
+}
+
+.cmd-footer-keys {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cmd-footer-keys span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cmd-footer-keys kbd {
+  background: var(--bg-surface-elevated, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-color, rgba(255, 255, 255, 0.15));
+  border-radius: 4px;
+  padding: 2px 5px;
+  font-size: 0.7rem;
+  font-family: inherit;
+  color: var(--text-primary, #f8fafc);
+}
+
+.cmd-footer-hint {
+  color: var(--text-muted, #64748b);
+}
+
+@media (max-width: 640px) {
+  .cmd-palette-overlay {
+    padding: 20px 10px;
+  }
+  .cmd-trigger-kbd {
+    display: none;
+  }
+  .cmd-footer-hint {
+    display: none;
+  }
+}
+
+/* ============================================
+   Unified Promise-based Modal Component
+   ============================================ */
+.pdftools-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pdftools-modal-backdrop.active {
+  opacity: 1;
+}
+
+.pdftools-modal-dialog {
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 16px;
+  box-shadow: 0 20px 48px -8px rgba(0, 0, 0, 0.35);
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.pdftools-modal-backdrop.active .pdftools-modal-dialog {
+  transform: scale(1);
+}
+
+:root.dark-theme .pdftools-modal-dialog,
+[data-theme="dark"] .pdftools-modal-dialog {
+  background: #1e293b;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.pdftools-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.pdftools-modal-icon-wrap {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pdftools-modal-icon-wrap.confirm {
+  background: rgba(99, 102, 241, 0.15);
+  color: #6366F1;
+}
+
+.pdftools-modal-icon-wrap.danger {
+  background: rgba(239, 68, 68, 0.15);
+  color: #EF4444;
+}
+
+.pdftools-modal-icon-wrap.info {
+  background: rgba(14, 165, 233, 0.15);
+  color: #0EA5E9;
+}
+
+.pdftools-modal-icon-wrap.prompt {
+  background: rgba(168, 85, 247, 0.15);
+  color: #A855F7;
+}
+
+.pdftools-modal-title {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-primary, #0f172a);
+  flex: 1;
+}
+
+:root.dark-theme .pdftools-modal-title,
+[data-theme="dark"] .pdftools-modal-title {
+  color: #f8fafc;
+}
+
+.pdftools-modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted, #64748b);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  padding: 0;
+}
+
+.pdftools-modal-close:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #EF4444;
+}
+
+.pdftools-modal-body {
+  margin-bottom: 22px;
+}
+
+.pdftools-modal-message {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary, #475569);
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 0;
+}
+
+:root.dark-theme .pdftools-modal-message,
+[data-theme="dark"] .pdftools-modal-message {
+  color: #cbd5e1;
+}
+
+.pdftools-modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color, #cbd5e1);
+  background: var(--bg-primary, #ffffff);
+  color: var(--text-primary, #0f172a);
+  font-size: 0.95rem;
+  margin-top: 14px;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:root.dark-theme .pdftools-modal-input,
+[data-theme="dark"] .pdftools-modal-input {
+  background: #0f172a;
+  border-color: #334155;
+  color: #f8fafc;
+}
+
+.pdftools-modal-input:focus {
+  outline: none;
+  border-color: #6366F1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+.pdftools-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.pdftools-modal-footer button {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border: none;
+}
+
+.pdftools-modal-cancel {
+  background: transparent;
+  border: 1px solid var(--border-color, #cbd5e1) !important;
+  color: var(--text-secondary, #475569);
+}
+
+:root.dark-theme .pdftools-modal-cancel,
+[data-theme="dark"] .pdftools-modal-cancel {
+  border-color: #334155 !important;
+  color: #94a3b8;
+}
+
+.pdftools-modal-cancel:hover {
+  background: rgba(148, 163, 184, 0.12);
+  color: var(--text-primary, #0f172a);
+}
+
+.pdftools-modal-confirm {
+  background: #6366F1;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.35);
+}
+
+.pdftools-modal-confirm:hover {
+  background: #4f46e5;
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.45);
+}
+
+.pdftools-modal-confirm.danger {
+  background: #EF4444;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
+.pdftools-modal-confirm.danger:hover {
+  background: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.45);
+}

@@ -33,8 +33,16 @@ function assert(condition, message) {
 // ---------------------------------------------------------
 console.log('--- 1. Auditing CSS Rules in style.css & home.css ---');
 
-const styleCss = fs.readFileSync(path.join(ROOT_DIR, 'css/style.css'), 'utf8');
-const homeCss = fs.readFileSync(path.join(ROOT_DIR, 'css/home.css'), 'utf8');
+function readCssWithImports(filePath) {
+  let content = fs.readFileSync(filePath, 'utf8');
+  return content.replace(/@import\s+(?:url\(['"]?([^'")]+)['"]?\)|['"]([^'"]+)['"]);/g, (_, p1, p2) => {
+    const subPath = path.resolve(path.dirname(filePath), p1 || p2);
+    return fs.existsSync(subPath) ? readCssWithImports(subPath) : '';
+  });
+}
+
+const styleCss = readCssWithImports(path.join(ROOT_DIR, 'css/style.css'));
+const homeCss = readCssWithImports(path.join(ROOT_DIR, 'css/home.css'));
 
 assert(
   /\.convert-dropdown-menu\.(show|active)[\s\S]*?display:\s*block/i.test(styleCss),

@@ -386,6 +386,12 @@ const TOOL_PAGES = [
         const ws = document.getElementById('workspace');
         return ws && ws.style.display !== 'none';
       }, { timeout: 6000 });
+    },
+    verifySingleReplaced: async (page, name) => {
+      await page.waitForFunction((n) => {
+        const dfn = document.getElementById('docFileName');
+        return dfn && dfn.textContent.includes(n);
+      }, name, { timeout: 6000 });
     }
   },
 ];

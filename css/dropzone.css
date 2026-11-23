@@ -1,0 +1,103 @@
+/* --- Main Content Area --- */
+.main-content {
+  padding-top: 64px;
+  min-height: 100vh;
+}
+
+/* --- Dropzone --- */
+.dropzone {
+  border: 2px dashed var(--border-color-hover);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4xl) var(--space-2xl);
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+.dropzone::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, 
+    color-mix(in srgb, var(--tool-color, #6366f1), transparent 92%) 0%, 
+    transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.dropzone:hover,
+.dropzone.drag-over {
+  border-color: var(--tool-color, #6366f1);
+  background: var(--bg-card-hover);
+}
+
+.dropzone:hover::before,
+.dropzone.drag-over::before {
+  opacity: 1;
+}
+
+.dropzone.drag-over {
+  transform: scale(1.01);
+  box-shadow: 0 0 40px color-mix(in srgb, var(--tool-color, #6366f1), transparent 80%);
+}
+
+.dropzone-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--tool-color, #6366f1), transparent 85%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  transition: transform var(--transition-spring);
+}
+
+.dropzone-icon svg {
+  width: 36px;
+  height: 36px;
+  stroke: var(--tool-color, #6366f1);
+  color: var(--tool-color, #6366f1);
+  transition: transform var(--transition-spring);
+}
+
+.dropzone:hover .dropzone-icon {
+  transform: scale(1.08) translateY(-3px);
+}
+
+.dropzone:hover .dropzone-icon svg {
+  transform: translateY(-2px);
+}
+
+.dropzone-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: var(--space-sm);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dropzone-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.dropzone-input {
+  display: none;
+}
+
+.dropzone.has-files {
+  padding: var(--space-lg);
+  border-style: solid;
+  border-color: var(--border-color);
+}

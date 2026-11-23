@@ -205,3 +205,5 @@ PDFTools.Dropzone = function (elementId, options) {
     setMultiple: function (m) { multiple = Boolean(m); inputEl.multiple = Boolean(m); }
   };
 };
+
+PDFTools.DropZone = PDFTools.Dropzone;

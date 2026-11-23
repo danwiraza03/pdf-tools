@@ -1,0 +1,44 @@
+/* --- Footer --- */
+.footer {
+  padding: var(--space-2xl) 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid var(--border-color);
+  margin-top: var(--space-4xl);
+}
+
+/* ============================================
+   Unified Footer
+   ============================================ */
+.footer-unified {
+  text-align: center;
+  padding: 4px 0;
+}
+
+.footer-unified p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.footer-unified .footer-credits {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  letter-spacing: 0.02em;
+}
+
+.footer-unified .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 4px;
+  box-sizing: border-box;
+  transition: color var(--transition-fast);
+}
+
+.footer-unified .footer-links a:hover {
+  color: var(--text-main);
+}
