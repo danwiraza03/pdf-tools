@@ -248,28 +248,23 @@ PDFTools.Compress = {
       const targetW = Math.max(16, Math.round((dispWPt / 72) * targetDpi));
       const targetH = Math.max(16, Math.round((dispHPt / 72) * targetDpi));
 
-      // If already at or below target DPI, skip downsampling
-      if (origW <= targetW && origH <= targetH) {
-        skippedCount++;
-        skippedReasons.push(`Image ${refTag}: already optimal resolution (${origW}x${origH})`);
-        continue;
-      }
+      const origBytes = obj.contents || (obj.getContents ? obj.getContents() : new Uint8Array(0));
 
       // Calculate final target dimensions preserving aspect ratio
       const scale = Math.min(targetW / origW, targetH / origH, 1.0);
       const finalW = Math.max(16, Math.round(origW * scale));
       const finalH = Math.max(16, Math.round(origH * scale));
 
-      if (finalW >= origW && finalH >= origH) {
+      // If already at or below target DPI, only skip if the image stream is already very compact (< 25 KB)
+      if (finalW >= origW && finalH >= origH && origBytes.length < 25000) {
         skippedCount++;
-        skippedReasons.push(`Image ${refTag}: target size not smaller (${finalW}x${finalH} >= ${origW}x${origH})`);
+        skippedReasons.push(`Image ${refTag}: already compact & optimal resolution (${origW}x${origH}, ${origBytes.length} B)`);
         continue;
       }
 
       try {
         // 3. Decode image to ImageBitmap
         let bmp = null;
-        const origBytes = obj.contents || (obj.getContents ? obj.getContents() : new Uint8Array(0));
 
         if (filterStr === '/DCTDecode' || filterStr.includes('DCTDecode')) {
           const blob = new Blob([origBytes], { type: 'image/jpeg' });
@@ -805,9 +800,9 @@ PDFTools.Compress = {
       : ((level === 'efiling' || level === 'gov') ? 'efiling' : 'balanced')));
 
     const profileConfigs = {
-      balanced: { dpi: 150, quality: 0.75, rasterize: false, label: 'Balanced (Preserves Text)' },
+      balanced: { scale: 1.5, dpi: 150, quality: 0.75, rasterize: false, label: 'Balanced (Preserves Text)' },
       low: { scale: 1.0, quality: 1.0, dpi: 300, rasterize: false, label: 'Lossless Vector' },
-      medium: { dpi: 150, quality: 0.75, rasterize: false, label: 'Balanced (Preserves Text)' },
+      medium: { scale: 1.5, dpi: 150, quality: 0.75, rasterize: false, label: 'Balanced (Preserves Text)' },
       high: { scale: 1.0, quality: 0.45, dpi: 100, rasterize: true, label: 'Maximum 100 DPI' },
       efiling: { scale: 1.75, quality: 0.78, dpi: 200, rasterize: true, label: 'E-Filing 200 DPI' }
     };
@@ -856,7 +851,13 @@ PDFTools.Compress = {
         );
         balancedResult.hadSignatures = hadSignatures;
         balancedResult.signaturesRemoved = signaturesRemoved;
-        return balancedResult;
+
+        // If in-place balanced compression actually reduced the file size, return it immediately
+        if (balancedResult.savedPercent > 0 && balancedResult.newSize < originalSize) {
+          return balancedResult;
+        }
+
+        console.log('[Compress] Balanced in-place did not achieve reduction (saved 0%). Attempting intelligent content fallback...');
       } catch (errBalanced) {
         console.warn('[Compress] Balanced engine error, falling back:', errBalanced);
       }
@@ -1053,7 +1054,7 @@ PDFTools.Compress = {
     } else if (profile === 'high' && rasterBytes) {
       bestBytes = rasterBytes;
       selectedMethod = 'raster_forced';
-    } else if ((profile === 'medium' || profile === 'efiling') && rasterBytes && rasterBytes.byteLength < (vectorOptimizedBytes ? vectorOptimizedBytes.byteLength : originalSize)) {
+    } else if ((profile === 'balanced' || profile === 'medium' || profile === 'efiling') && rasterBytes && rasterBytes.byteLength < (vectorOptimizedBytes ? vectorOptimizedBytes.byteLength : originalSize)) {
       bestBytes = rasterBytes;
       selectedMethod = 'raster_medium';
     } else {

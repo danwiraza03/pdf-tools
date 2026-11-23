@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-va649b4eeb4",
+  "version": "pdf-tools-v6f7e301531",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "a649b4eeb4240a4b1b8dd67821e705d54d1e0c8ddff17423b9e052da3a0318ca",
+  "compositeHash": "6f7e3015313c76c3055e7f78df26e3e1bb20c919810e9475cb5ffc203a5053e9",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-23T07:37:21.757Z",
+  "builtAt": "2026-11-23T07:52:46.749Z",
   "totalFiles": 101,
-  "totalBytes": 4023757,
+  "totalBytes": 4025316,
   "totalMB": "3.84",
   "files": [
     {
@@ -65,13 +65,13 @@
     },
     {
       "url": "./css/tool-layout.css",
-      "size": 14487,
-      "hash": "722affe4c979"
+      "size": 15007,
+      "hash": "2bd72d854380"
     },
     {
       "url": "./css/tool.css",
-      "size": 57977,
-      "hash": "4ec9c98d1221"
+      "size": 58497,
+      "hash": "46afd934ffd1"
     },
     {
       "url": "./fonts/inter-latin-400-normal.woff2",
@@ -160,8 +160,8 @@
     },
     {
       "url": "./js/core/pdf-compress.js",
-      "size": 43274,
-      "hash": "e7c4f4a5bce1"
+      "size": 43547,
+      "hash": "81326f48feda"
     },
     {
       "url": "./js/core/pdf-copy.js",
@@ -295,8 +295,8 @@
     },
     {
       "url": "./js/pages/compress.js",
-      "size": 17302,
-      "hash": "95c60a79e58b"
+      "size": 17458,
+      "hash": "e3079698f8ad"
     },
     {
       "url": "./js/pages/crop.js",
@@ -420,8 +420,8 @@
     },
     {
       "url": "./pages/compress.html",
-      "size": 13061,
-      "hash": "aad3773895e2"
+      "size": 13151,
+      "hash": "f0e09dacfb72"
     },
     {
       "url": "./pages/crop.html",

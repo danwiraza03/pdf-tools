@@ -92,6 +92,10 @@
 
       compressBtn.disabled = true;
       progress.show(PDFTools.i18n.t('action.processing'));
+      const pbEl = document.getElementById('progressBar');
+      if (pbEl) {
+        pbEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
       compressedResults = [];
 
       const totalFiles = rawFiles.length;
