@@ -261,6 +261,13 @@
 
       <!-- 3. Tool Workspace Area -->
       <div class="tool-workspace">
+        <!-- Progress Bar (Sticky Top) -->
+        <div id="progressBar" class="progress-container progress-sticky-top">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text" data-i18n="action.processing">Processing...</div>
+        </div>
         <!-- Main Dropzone Container -->
         <div class="dropzone" id="dropzone" style="margin-bottom: 20px;">
           <div class="dropzone-icon" style="color: var(--tool-color);">
@@ -400,11 +407,7 @@
           </div>
         </div>
 
-        <!-- Progress Bar -->
-        <div id="progressBar" class="progress-container">
-          <div class="progress-bar-track">
-            <div class="progress-bar-fill"></div>
-          </div>
+        
           <div class="progress-text" data-i18n="action.processing">Processing...</div>
         </div>
 

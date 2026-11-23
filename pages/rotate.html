@@ -112,6 +112,13 @@
       </section>
 
       <div class="tool-workspace">
+        <!-- Progress Bar (Sticky Top) -->
+        <div id="progressBar" class="progress-container progress-sticky-top">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text" data-i18n="action.processing">Processing...</div>
+        </div>
         <div class="dropzone" id="dropzone">
           <div class="dropzone-icon">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M12 12v9"/><path d="m16 16-4-4-4 4"/></svg>
@@ -142,10 +149,7 @@
 
         <div id="pageGrid" class="page-grid" style="display: none;"></div>
 
-        <div id="progressBar" class="progress-container">
-          <div class="progress-bar-track">
-            <div class="progress-bar-fill"></div>
-          </div>
+        
           <div class="progress-text" data-i18n="action.processing">Processing...</div>
         </div>
 

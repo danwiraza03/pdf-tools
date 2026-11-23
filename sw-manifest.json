@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-v6f7e301531",
+  "version": "pdf-tools-v73dc8513f0",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "6f7e3015313c76c3055e7f78df26e3e1bb20c919810e9475cb5ffc203a5053e9",
+  "compositeHash": "73dc8513f0ee485ff9f795d00a7c2559060845f481d01cabc044c0857683e3be",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-23T07:52:46.749Z",
+  "builtAt": "2026-11-23T08:06:56.312Z",
   "totalFiles": 101,
-  "totalBytes": 4025316,
+  "totalBytes": 4028365,
   "totalMB": "3.84",
   "files": [
     {
@@ -65,13 +65,13 @@
     },
     {
       "url": "./css/tool-layout.css",
-      "size": 15007,
-      "hash": "2bd72d854380"
+      "size": 15100,
+      "hash": "82680277ff40"
     },
     {
       "url": "./css/tool.css",
-      "size": 58497,
-      "hash": "46afd934ffd1"
+      "size": 58590,
+      "hash": "a9f20e977caa"
     },
     {
       "url": "./fonts/inter-latin-400-normal.woff2",
@@ -305,8 +305,8 @@
     },
     {
       "url": "./js/pages/extract-images.js",
-      "size": 16880,
-      "hash": "9c2e577892c3"
+      "size": 17804,
+      "hash": "b76736366a7f"
     },
     {
       "url": "./js/pages/flatten.js",
@@ -410,13 +410,13 @@
     },
     {
       "url": "./pages/batch.html",
-      "size": 22357,
-      "hash": "0fb8268fd12e"
+      "size": 22377,
+      "hash": "9c25f78dd7aa"
     },
     {
       "url": "./pages/compare.html",
-      "size": 22225,
-      "hash": "adb98fdd4219"
+      "size": 22369,
+      "hash": "c8ed7396fdec"
     },
     {
       "url": "./pages/compress.html",
@@ -430,13 +430,13 @@
     },
     {
       "url": "./pages/extract-images.html",
-      "size": 16549,
-      "hash": "2955a02e26c6"
+      "size": 16882,
+      "hash": "1d113a826635"
     },
     {
       "url": "./pages/flatten.html",
-      "size": 14918,
-      "hash": "f574b92a1e57"
+      "size": 14946,
+      "hash": "9f92cf2cc5d4"
     },
     {
       "url": "./pages/form-fill.html",
@@ -445,23 +445,23 @@
     },
     {
       "url": "./pages/grayscale.html",
-      "size": 18896,
-      "hash": "513de82b24de"
+      "size": 18924,
+      "hash": "c35f019ddeb6"
     },
     {
       "url": "./pages/jpg-to-pdf.html",
-      "size": 8625,
-      "hash": "2f2157cdf54d"
+      "size": 8769,
+      "hash": "5054d93810ce"
     },
     {
       "url": "./pages/merge.html",
-      "size": 18595,
-      "hash": "8796604e0f7d"
+      "size": 18739,
+      "hash": "fde45f5c7115"
     },
     {
       "url": "./pages/ocr.html",
-      "size": 38465,
-      "hash": "a69bc7a575b5"
+      "size": 38609,
+      "hash": "b27c9544ca25"
     },
     {
       "url": "./pages/page-number.html",
@@ -470,8 +470,8 @@
     },
     {
       "url": "./pages/pdf-to-jpg.html",
-      "size": 11017,
-      "hash": "b3bddb51cca4"
+      "size": 11161,
+      "hash": "066ec221f072"
     },
     {
       "url": "./pages/protect.html",
@@ -485,18 +485,18 @@
     },
     {
       "url": "./pages/remove-pages.html",
-      "size": 10759,
-      "hash": "e03217241007"
+      "size": 10933,
+      "hash": "0b4de667c089"
     },
     {
       "url": "./pages/reorder.html",
-      "size": 9544,
-      "hash": "bee229b96fa7"
+      "size": 9718,
+      "hash": "a88b70041326"
     },
     {
       "url": "./pages/rotate.html",
-      "size": 12626,
-      "hash": "c7a7eecfcb11"
+      "size": 12800,
+      "hash": "7f74efde53b7"
     },
     {
       "url": "./pages/sign.html",
@@ -505,13 +505,13 @@
     },
     {
       "url": "./pages/split.html",
-      "size": 9465,
-      "hash": "9bdcdc65c5c4"
+      "size": 9609,
+      "hash": "99106720dff3"
     },
     {
       "url": "./pages/watermark.html",
-      "size": 43481,
-      "hash": "5d275905b2f3"
+      "size": 43625,
+      "hash": "bff4e6eb94f8"
     }
   ]
 }

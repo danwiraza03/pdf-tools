@@ -122,7 +122,10 @@
       if (noImagesState) noImagesState.style.display = 'none';
 
       let progressToast = null;
-      if (PDFTools.Toast) {
+      const progress = (typeof PDFTools !== 'undefined' && PDFTools.Progress) ? PDFTools.Progress('progressBar') : null;
+      if (progress) {
+        progress.show('Scanning PDF for raster images...');
+      } else if (PDFTools.Toast) {
         progressToast = PDFTools.Toast.show('Scanning PDF for raster images...', 'info');
       }
 
@@ -134,10 +137,17 @@
             if (p.stage === 'scanning') {
               if (docPageCount) docPageCount.textContent = `Page ${p.current} of ${p.total}`;
               if (docImageCount) docImageCount.textContent = `${p.imageCount} image${p.imageCount === 1 ? '' : 's'} found`;
+              if (progress) {
+                const pct = Math.round((p.current / Math.max(1, p.total)) * 100);
+                progress.update(pct, `Scanning page ${p.current}/${p.total} (${p.imageCount} images found)...`);
+              }
             }
           }
         );
 
+        if (progress) {
+          progress.hide();
+        }
         if (progressToast && typeof progressToast.remove === 'function') {
           progressToast.remove();
         }
@@ -374,7 +384,10 @@
 
         // Case 2: Multi images selected -> Bundle into ZIP
         let progressToast = null;
-        if (PDFTools.Toast) {
+        const zipProgress = (typeof PDFTools !== 'undefined' && PDFTools.Progress) ? PDFTools.Progress('progressBar') : null;
+        if (zipProgress) {
+          zipProgress.show('Bundling ZIP archive...');
+        } else if (PDFTools.Toast) {
           progressToast = PDFTools.Toast.show('Bundling ZIP archive...', 'info');
         }
 
@@ -387,6 +400,7 @@
             baseName,
             (pct) => {
               if (extractBtn) extractBtn.textContent = `Compressing ${Math.round(pct)}%...`;
+              if (zipProgress) zipProgress.update(Math.round(pct), `Compressing images into ZIP (${Math.round(pct)}%)...`);
             }
           );
 
@@ -398,6 +412,9 @@
             saveAs(zipBlob, zipFilename);
           }
 
+          if (zipProgress) {
+            zipProgress.hide();
+          }
           if (progressToast && typeof progressToast.remove === 'function') {
             progressToast.remove();
           }

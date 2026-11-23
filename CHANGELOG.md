@@ -6,6 +6,19 @@ Format mengacu pada [Keep a Changelog](https://keepachangelog.com/id-ID/1.1.0/) 
 
 ### Ditambahkan
 
+- **Progress Bar Sticky Terstandarisasi di Seluruh Halaman Alat**:
+  - Penerapan kelas utilitas `.progress-sticky-top` pada `css/tool-layout.css` (`top: 76px`, `z-index: 90`, `backdrop-filter: blur(12px)`) di 15 halaman alat (`batch`, `compare`, `compress`, `extract-images`, `flatten`, `grayscale`, `jpg-to-pdf`, `merge`, `ocr`, `pdf-to-jpg`, `remove-pages`, `reorder`, `rotate`, `split`, `watermark`).
+  - Menjamin indikator progres, persentase, dan tombol pembatalan selalu terlihat di bawah header saat pengguna menggulir daftar berkas atau galeri thumbnail panjang.
+  - Penambahan indikator progres real-time terintegrasi pada `pages/extract-images.html` saat pemindaian raster dan kompresi berkas ZIP.
+
+### Diperbaiki
+
+- **Optimalisasi dan Perbaikan Profil Kompresi 150 DPI (Balanced)**:
+  - Memperbaiki penanganan kompresi gambar 150 DPI pada `js/core/pdf-compress.js`: gambar dengan dimensi <= 1275 px kini tidak lagi dilewati (skip) jika ukuran biner masih besar (> 25 KB), melainkan tetap di-reencode ke JPEG 0.75 pada resolusi aslinya jika menghasilkan ukuran lebih hemat.
+  - Menambahkan konfigurasi `scale: 1.5` pada `profileConfigs.balanced` serta normalisasi candidate selection untuk mencegah dimensi `NaN` saat fallback rasterisasi halaman (PASS 2).
+  - Posisi progress bar pada `compress.html` dipindahkan ke bagian atas `.tool-workspace` dan dilengkapi auto-scroll halus saat kompresi dimulai.
+
+
 - **Modularisasi Arsitektur CSS (`css/*.css` & `scripts/build_css.js`)**:
   - Pemecahan berkas CSS monolitik besar (`style.css` ~3.155 baris dan `tool.css` ~2.447 baris) menjadi 10 modul komponen yang terisolasi dan mudah dikelola:
     - `css/tokens.css`: `@font-face` Inter lokal dan variabel tema design tokens (Light & Dark theme).

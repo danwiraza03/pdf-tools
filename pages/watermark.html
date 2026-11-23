@@ -490,6 +490,13 @@
       </section>
 
       <div class="tool-workspace">
+        <!-- Progress Bar (Sticky Top) -->
+        <div id="progressBar" class="progress-container progress-sticky-top">
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill"></div>
+          </div>
+          <div class="progress-text" data-i18n="action.processing">Processing...</div>
+        </div>
         <!-- Dropzone -->
         <div class="dropzone" id="dropzone">
           <div class="dropzone-icon">
@@ -750,11 +757,7 @@
         <!-- Preview Slot in Workspace (before apply) -->
         <div id="previewSlot" style="width: 100%; display: flex; justify-content: center;"></div>
 
-        <!-- Progress Bar -->
-        <div id="progressBar" class="progress-container">
-          <div class="progress-bar-track">
-            <div class="progress-bar-fill"></div>
-          </div>
+        
           <div class="progress-text" data-i18n="action.processing">Processing...</div>
         </div>
 

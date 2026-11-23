@@ -206,7 +206,8 @@
   line-height: 1.4;
 }
 
-/* --- Compress Sticky Progress Bar --- */
+/* --- Global Sticky Progress Bar (Always visible on scroll across all tools) --- */
+.progress-sticky-top,
 .compress-progress-sticky {
   position: sticky;
   top: 76px;
@@ -221,6 +222,7 @@
   margin-bottom: var(--space-md);
 }
 
+.progress-sticky-top.active,
 .compress-progress-sticky.active {
   display: block;
   animation: fadeIn 0.25s ease-out;
