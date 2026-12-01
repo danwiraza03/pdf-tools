@@ -1,11 +1,11 @@
 {
-  "version": "pdf-tools-v73dc8513f0",
+  "version": "pdf-tools-v81d8f94fc8",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "73dc8513f0ee485ff9f795d00a7c2559060845f481d01cabc044c0857683e3be",
+  "compositeHash": "81d8f94fc8d6b54d45e67f0585bdce6613294e1481107d6564aa09172b896042",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-11-23T08:06:56.312Z",
+  "builtAt": "2026-12-01T02:55:12.632Z",
   "totalFiles": 101,
-  "totalBytes": 4028365,
+  "totalBytes": 4027241,
   "totalMB": "3.84",
   "files": [
     {
@@ -415,8 +415,8 @@
     },
     {
       "url": "./pages/compare.html",
-      "size": 22369,
-      "hash": "c8ed7396fdec"
+      "size": 22257,
+      "hash": "cff0591427df"
     },
     {
       "url": "./pages/compress.html",
@@ -450,18 +450,18 @@
     },
     {
       "url": "./pages/jpg-to-pdf.html",
-      "size": 8769,
-      "hash": "5054d93810ce"
+      "size": 8657,
+      "hash": "195500ed529e"
     },
     {
       "url": "./pages/merge.html",
-      "size": 18739,
-      "hash": "fde45f5c7115"
+      "size": 18627,
+      "hash": "26e8151fa7fe"
     },
     {
       "url": "./pages/ocr.html",
-      "size": 38609,
-      "hash": "b27c9544ca25"
+      "size": 38493,
+      "hash": "10556f16350d"
     },
     {
       "url": "./pages/page-number.html",
@@ -470,8 +470,8 @@
     },
     {
       "url": "./pages/pdf-to-jpg.html",
-      "size": 11161,
-      "hash": "066ec221f072"
+      "size": 11049,
+      "hash": "aaadbe637f40"
     },
     {
       "url": "./pages/protect.html",
@@ -485,18 +485,18 @@
     },
     {
       "url": "./pages/remove-pages.html",
-      "size": 10933,
-      "hash": "0b4de667c089"
+      "size": 10821,
+      "hash": "68bf056a6d7f"
     },
     {
       "url": "./pages/reorder.html",
-      "size": 9718,
-      "hash": "a88b70041326"
+      "size": 9606,
+      "hash": "d656d9994f53"
     },
     {
       "url": "./pages/rotate.html",
-      "size": 12800,
-      "hash": "7f74efde53b7"
+      "size": 12688,
+      "hash": "ad827ecba650"
     },
     {
       "url": "./pages/sign.html",
@@ -505,13 +505,13 @@
     },
     {
       "url": "./pages/split.html",
-      "size": 9609,
-      "hash": "99106720dff3"
+      "size": 9497,
+      "hash": "5358ca0b4972"
     },
     {
       "url": "./pages/watermark.html",
-      "size": 43625,
-      "hash": "bff4e6eb94f8"
+      "size": 43513,
+      "hash": "fa3a8da26436"
     }
   ]
 }
