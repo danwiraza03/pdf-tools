@@ -49,6 +49,189 @@
     const btnApplyUnlock = document.getElementById('btnApplyUnlock');
     const resetBtn = document.getElementById('resetBtn');
     const openStudioBtn = document.getElementById('openStudioBtn');
+    const protectQueueList = document.getElementById('protectQueueList');
+    const addMoreBtn = document.getElementById('addMoreBtn');
+    const extraFileInput = document.getElementById('extraFileInput');
+
+    const LOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+    const UNLOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
+    const SPIN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+
+    function t(key, fallback) {
+      return (PDFTools.i18n && PDFTools.i18n.t(key)) || fallback;
+    }
+
+    function makeUniqueZipName(usedNames, originalName, suffix) {
+      const stem = originalName.replace(/\.pdf$/i, '');
+      let candidate = `${stem}${suffix}`;
+      let counter = 2;
+      while (usedNames.has(candidate)) {
+        candidate = `${stem} (${counter})${suffix}`;
+        counter++;
+      }
+      usedNames.add(candidate);
+      return candidate;
+    }
+
+    function updateActionButtons() {
+      const count = queuedFiles.length;
+      if (count > 1) {
+        const protectLabel = t('protect.protect_batch_btn', `Encrypt ${count} Documents & Download (.ZIP)`).replace('{count}', String(count));
+        const unlockLabel = t('protect.unlock_batch_btn', `Unlock ${count} Documents & Download (.ZIP)`).replace('{count}', String(count));
+        btnApplyProtect.innerHTML = `${LOCK_SVG} <span>${protectLabel}</span>`;
+        btnApplyUnlock.innerHTML = `${UNLOCK_SVG} <span>${unlockLabel}</span>`;
+      } else {
+        btnApplyProtect.innerHTML = `${LOCK_SVG} <span>${t('protect.download_btn', 'Encrypt & Download PDF')}</span>`;
+        btnApplyUnlock.innerHTML = `${UNLOCK_SVG} <span>${t('protect.unlock_btn', 'Unlock & Download PDF')}</span>`;
+      }
+    }
+
+    function renderQueueList() {
+      if (!protectQueueList) return;
+      protectQueueList.innerHTML = '';
+
+      if (queuedFiles.length <= 1) {
+        protectQueueList.style.display = 'none';
+        return;
+      }
+
+      protectQueueList.style.display = 'flex';
+      queuedFiles.forEach((file, idx) => {
+        const row = document.createElement('div');
+        row.className = 'protect-queue-item' + (file === currentFile ? ' active' : '');
+        row.setAttribute('role', 'button');
+        row.setAttribute('tabindex', '0');
+
+        const info = document.createElement('div');
+        info.className = 'protect-queue-info';
+
+        const icon = document.createElement('span');
+        icon.style.cssText = 'display:inline-flex;align-items:center;color:var(--tool-color, #EF4444);flex-shrink:0;';
+        icon.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>';
+
+        const nameEl = document.createElement('span');
+        nameEl.className = 'protect-queue-name';
+        nameEl.textContent = file.name;
+        nameEl.title = file.name;
+
+        const sizeEl = document.createElement('span');
+        sizeEl.className = 'protect-queue-size';
+        sizeEl.textContent = PDFTools.FileUtils.formatSize(file.size);
+
+        info.appendChild(icon);
+        info.appendChild(nameEl);
+        info.appendChild(sizeEl);
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'protect-queue-remove';
+        removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
+        removeBtn.title = `Remove ${file.name}`;
+        removeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
+        removeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          removeQueuedFile(idx);
+        });
+
+        const selectForPreview = () => {
+          if (currentFile !== file) {
+            currentFile = file;
+            syncWorkspaceUI(true);
+          }
+        };
+        row.addEventListener('click', selectForPreview);
+        row.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectForPreview();
+          }
+        });
+
+        row.appendChild(info);
+        row.appendChild(removeBtn);
+        protectQueueList.appendChild(row);
+      });
+    }
+
+    function syncWorkspaceUI(reloadPreview) {
+      if (!queuedFiles || queuedFiles.length === 0) {
+        resetWorkspace();
+        return;
+      }
+      if (!currentFile || !queuedFiles.includes(currentFile)) {
+        currentFile = queuedFiles[0];
+      }
+      isBatchMode = queuedFiles.length > 1;
+      lastProcessedBytes = null;
+      if (openStudioBtn) openStudioBtn.style.display = 'none';
+      const existingChained = document.querySelector('.chained-actions-wrapper');
+      if (existingChained) existingChained.remove();
+
+      if (isBatchMode) {
+        fileNameLabel.textContent = `Batch Queue: ${queuedFiles.length} Files Selected`;
+        fileSizeLabel.textContent = `Primary: ${currentFile.name}`;
+      } else {
+        fileNameLabel.textContent = currentFile.name;
+        fileSizeLabel.textContent = PDFTools.FileUtils.formatSize(currentFile.size);
+      }
+
+      updateActionButtons();
+      renderQueueList();
+
+      uploadState.style.display = 'none';
+      workspaceState.style.display = 'block';
+
+      if (reloadPreview) {
+        loadDocumentPreview(currentFile);
+      }
+    }
+
+    function removeQueuedFile(idx) {
+      const removed = queuedFiles[idx];
+      queuedFiles.splice(idx, 1);
+      if (queuedFiles.length === 0) {
+        resetWorkspace();
+        return;
+      }
+      const previewChanged = (removed === currentFile);
+      if (previewChanged) {
+        currentFile = queuedFiles[0];
+      }
+      syncWorkspaceUI(previewChanged);
+    }
+
+    function resetWorkspace() {
+      queuedFiles = [];
+      currentFile = null;
+      isBatchMode = false;
+      lastProcessedBytes = null;
+      currentPdfjsDoc = null;
+      if (activeRenderTask) {
+        try { activeRenderTask.cancel(); } catch (_) {}
+      }
+      if (protectPreviewCanvas) {
+        protectPreviewCanvas.style.display = 'none';
+        const ctx = protectPreviewCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, protectPreviewCanvas.width, protectPreviewCanvas.height);
+      }
+      if (previewSkeleton) previewSkeleton.style.display = 'flex';
+      if (lockedPreviewPlaceholder) lockedPreviewPlaceholder.style.display = 'none';
+      if (previewNav) previewNav.style.display = 'none';
+      if (protectQueueList) {
+        protectQueueList.innerHTML = '';
+        protectQueueList.style.display = 'none';
+      }
+      const existingChained = document.querySelector('.chained-actions-wrapper');
+      if (existingChained) existingChained.remove();
+
+      protectUserPassword.value = '';
+      protectConfirmPassword.value = '';
+      unlockPasswordInput.value = '';
+      updateActionButtons();
+      if (openStudioBtn) openStudioBtn.style.display = 'none';
+      workspaceState.style.display = 'none';
+      uploadState.style.display = 'block';
+    }
 
     async function renderPreviewPage(pageNum) {
       if (!currentPdfjsDoc || !protectPreviewCanvas) return;
@@ -163,7 +346,7 @@
         tabUnlock.classList.add('btn-ghost');
         tabUnlock.classList.remove('btn-primary', 'active');
 
-        dropzoneTitle.textContent = PDFTools.i18n ? PDFTools.i18n.t('protect.drop_title_protect') : 'Drop PDF file to protect';
+        dropzoneTitle.textContent = t('protect.drop_title_protect', 'Drop PDF file to protect');
         protectControls.style.display = 'block';
         unlockControls.style.display = 'none';
       } else {
@@ -172,12 +355,12 @@
         tabProtect.classList.add('btn-ghost');
         tabProtect.classList.remove('btn-primary', 'active');
 
-        dropzoneTitle.textContent = PDFTools.i18n ? PDFTools.i18n.t('protect.drop_title_unlock') : 'Drop protected PDF file to unlock';
+        dropzoneTitle.textContent = t('protect.drop_title_unlock', 'Drop protected PDF file to unlock');
         protectControls.style.display = 'none';
         unlockControls.style.display = 'block';
       }
-      if (currentFile) {
-        loadDocumentPreview(currentFile);
+      if (queuedFiles.length > 0) {
+        syncWorkspaceUI(true);
       }
     }
 
@@ -194,52 +377,59 @@
       };
     }
 
+    function filterPdfFiles(files) {
+      const valid = [];
+      let invalidCount = 0;
+      Array.from(files || []).forEach(f => {
+        if (PDFTools.FileUtils && PDFTools.FileUtils.isPDF ? PDFTools.FileUtils.isPDF(f) : /\.pdf$/i.test(f.name || '')) {
+          valid.push(f);
+        } else {
+          invalidCount++;
+        }
+      });
+      if (invalidCount > 0 && PDFTools.Toast) {
+        PDFTools.Toast.error(t('error.unsupported_format', 'Please select PDF files only.'));
+      }
+      return valid;
+    }
+
     PDFTools.Dropzone('dropzone', {
       accept: '.pdf',
       multiple: true,
       onFiles: function (files) {
-        if (files.length > 0) {
-          queuedFiles = files;
-          currentFile = files[0];
-          isBatchMode = (currentMode === 'protect' && files.length > 1);
-
-          if (isBatchMode) {
-            fileNameLabel.textContent = `Batch Queue: ${files.length} Files Selected`;
-            fileSizeLabel.textContent = `Primary: ${currentFile.name}`;
-            btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt ${files.length} Documents & Download (.ZIP)</span>`;
-          } else {
-            fileNameLabel.textContent = currentFile.name;
-            fileSizeLabel.textContent = PDFTools.FileUtils.formatSize(currentFile.size);
-            btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt & Download PDF</span>`;
-          }
-
-          uploadState.style.display = 'none';
-          workspaceState.style.display = 'block';
-          loadDocumentPreview(currentFile);
+        const valid = filterPdfFiles(files);
+        if (valid.length > 0) {
+          queuedFiles = valid;
+          currentFile = valid[0];
+          syncWorkspaceUI(true);
         }
       }
     });
 
     function appendFiles(newFiles) {
-      if (!newFiles || newFiles.length === 0) return;
-      queuedFiles = queuedFiles.concat(newFiles);
+      const valid = filterPdfFiles(newFiles);
+      if (valid.length === 0) return;
+
+      const wasEmpty = queuedFiles.length === 0;
+      queuedFiles = queuedFiles.concat(valid);
       if (!currentFile && queuedFiles.length > 0) {
         currentFile = queuedFiles[0];
       }
-      isBatchMode = (currentMode === 'protect' && queuedFiles.length > 1);
-      if (isBatchMode) {
-        fileNameLabel.textContent = `Batch Queue: ${queuedFiles.length} Files Selected`;
-        fileSizeLabel.textContent = `Primary: ${currentFile.name}`;
-        btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt ${queuedFiles.length} Documents & Download (.ZIP)</span>`;
-      } else if (currentFile) {
-        fileNameLabel.textContent = currentFile.name;
-        fileSizeLabel.textContent = PDFTools.FileUtils.formatSize(currentFile.size);
-        btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt & Download PDF</span>`;
-        loadDocumentPreview(currentFile);
-      }
+      syncWorkspaceUI(wasEmpty);
+
       if (PDFTools.Toast) {
-        PDFTools.Toast.success(`${newFiles.length} ${PDFTools.i18n.t('toast.files_added')}`);
+        PDFTools.Toast.success(`${valid.length} ${t('toast.files_added', 'files added')}`);
       }
+    }
+
+    if (addMoreBtn && extraFileInput) {
+      addMoreBtn.addEventListener('click', () => extraFileInput.click());
+      extraFileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files.length > 0) {
+          appendFiles(Array.from(e.target.files));
+          extraFileInput.value = '';
+        }
+      });
     }
 
     if (PDFTools.PageDrop) {
@@ -257,12 +447,7 @@
         if (file) {
           queuedFiles = [file];
           currentFile = file;
-          isBatchMode = false;
-          fileNameLabel.textContent = currentFile.name;
-          fileSizeLabel.textContent = PDFTools.FileUtils.formatSize(currentFile.size);
-          uploadState.style.display = 'none';
-          workspaceState.style.display = 'block';
-          loadDocumentPreview(currentFile);
+          syncWorkspaceUI(true);
         }
       });
     }
@@ -273,47 +458,53 @@
       const pass2 = protectConfirmPassword.value;
 
       if (!pass1) {
-        PDFTools.Toast.error(PDFTools.i18n ? PDFTools.i18n.t('protect.error_empty') : 'Please enter a password.');
+        PDFTools.Toast.error(t('protect.error_empty', 'Please enter a password.'));
         return;
       }
       if (pass1 !== pass2) {
-        PDFTools.Toast.error(PDFTools.i18n ? PDFTools.i18n.t('protect.error_match') : 'Passwords do not match.');
+        PDFTools.Toast.error(t('protect.error_match', 'Passwords do not match.'));
         return;
       }
 
       btnApplyProtect.disabled = true;
-      btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span>${PDFTools.i18n ? PDFTools.i18n.t('protect.encrypting') : 'Encrypting PDF...'}</span>`;
+      btnApplyProtect.innerHTML = `${SPIN_SVG} <span>${t('protect.encrypting', 'Encrypting PDF...')}</span>`;
 
       try {
         const permissions = getPermissions();
-        if (isBatchMode && queuedFiles.length > 1) {
+        if (queuedFiles.length > 1) {
           const zip = new JSZip();
           const total = queuedFiles.length;
+          const usedNames = new Set();
 
           for (let i = 0; i < total; i++) {
             const f = queuedFiles[i];
-            btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span>[${i + 1}/${total}] Encrypting ${f.name}...</span>`;
+            btnApplyProtect.innerHTML = `${SPIN_SVG} <span>[${i + 1}/${total}] ${f.name}...</span>`;
             const resBytes = await PDFTools.Protect.protectPdf(f, pass1, pass1, permissions);
-            const outName = `${f.name.replace(/\.pdf$/i, '')}_protected.pdf`;
+            const outName = makeUniqueZipName(usedNames, f.name, '_protected.pdf');
             zip.file(outName, resBytes);
+            if (PDFTools.RecentFiles) {
+              PDFTools.RecentFiles.add(f.name, f.size, 'Protect PDF', 'protect');
+            }
           }
 
           const zipBlob = await zip.generateAsync({ type: 'blob' });
           saveAs(zipBlob, 'protected_documents.zip');
-          PDFTools.Toast.success(`All ${total} documents encrypted with password into ZIP!`);
+          const msg = t('protect.success_protect_batch', `All ${total} documents encrypted with password into ZIP!`).replace('{count}', String(total));
+          PDFTools.Toast.success(msg);
         } else {
-          const outputBytes = await PDFTools.Protect.protectPdf(currentFile, pass1, pass1, permissions, (pct) => {
-            btnApplyProtect.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span>${pct}%</span>`;
+          const targetFile = queuedFiles[0];
+          const outputBytes = await PDFTools.Protect.protectPdf(targetFile, pass1, pass1, permissions, (pct) => {
+            btnApplyProtect.innerHTML = `${SPIN_SVG} <span>${pct}%</span>`;
           });
           lastProcessedBytes = outputBytes;
-          const baseName = currentFile.name.replace(/\.pdf$/i, '');
+          const baseName = targetFile.name.replace(/\.pdf$/i, '');
           PDFTools.Download.save(outputBytes, `${baseName}_protected.pdf`);
 
-          if (PDFTools.RecentFiles && currentFile) {
-            PDFTools.RecentFiles.add(currentFile.name, currentFile.size, 'Protect PDF', 'protect');
+          if (PDFTools.RecentFiles) {
+            PDFTools.RecentFiles.add(targetFile.name, targetFile.size, 'Protect PDF', 'protect');
           }
 
-          PDFTools.Toast.success(PDFTools.i18n ? PDFTools.i18n.t('protect.success_protect') : 'PDF encrypted successfully with password!');
+          PDFTools.Toast.success(t('protect.success_protect', 'PDF encrypted successfully with password!'));
 
           if (PDFTools.ChainedActions) {
             const optionsPanel = document.querySelector('.workspace-options-panel');
@@ -331,42 +522,87 @@
         PDFTools.Toast.error(err.message || 'Failed to protect PDF.');
       } finally {
         btnApplyProtect.disabled = false;
-        btnApplyProtect.innerHTML = (isBatchMode && queuedFiles.length > 1) 
-          ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt ${queuedFiles.length} Documents & Download (.ZIP)</span>` 
-          : `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>Encrypt & Download PDF</span>`;
-        if (lastProcessedBytes && openStudioBtn) openStudioBtn.style.display = 'inline-flex';
+        updateActionButtons();
+        if (lastProcessedBytes && openStudioBtn && queuedFiles.length === 1) {
+          openStudioBtn.style.display = 'inline-flex';
+        }
       }
     });
 
     btnApplyUnlock.addEventListener('click', async () => {
-      if (!currentFile) return;
+      if (!queuedFiles || queuedFiles.length === 0) return;
       const pass = unlockPasswordInput.value;
 
       btnApplyUnlock.disabled = true;
-      btnApplyUnlock.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span>${PDFTools.i18n ? PDFTools.i18n.t('protect.unlocking') : 'Unlocking PDF...'}</span>`;
+      btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>${t('protect.unlocking', 'Unlocking PDF...')}</span>`;
 
       try {
-        const outputBytes = await PDFTools.Protect.unlockPdf(currentFile, pass, (pct) => {
-          btnApplyUnlock.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg> <span>Unlocking (${pct}%)...</span>`;
-        });
-        lastProcessedBytes = outputBytes;
-        const baseName = currentFile.name.replace(/\.pdf$/i, '');
-        PDFTools.Download.save(outputBytes, `${baseName}_unlocked.pdf`);
+        if (queuedFiles.length > 1) {
+          const zip = new JSZip();
+          const total = queuedFiles.length;
+          const usedNames = new Set();
+          const failedNames = [];
+          let unlockedCount = 0;
+          let lastError = null;
 
-        if (PDFTools.RecentFiles && currentFile) {
-          PDFTools.RecentFiles.add(currentFile.name, currentFile.size, 'Unlock PDF', 'unlock');
-        }
+          for (let i = 0; i < total; i++) {
+            const f = queuedFiles[i];
+            btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>[${i + 1}/${total}] ${f.name}...</span>`;
+            try {
+              const resBytes = await PDFTools.Protect.unlockPdf(f, pass);
+              const outName = makeUniqueZipName(usedNames, f.name, '_unlocked.pdf');
+              zip.file(outName, resBytes);
+              unlockedCount++;
+              if (PDFTools.RecentFiles) {
+                PDFTools.RecentFiles.add(f.name, f.size, 'Unlock PDF', 'unlock');
+              }
+            } catch (fileErr) {
+              lastError = fileErr;
+              failedNames.push(f.name);
+            }
+          }
 
-        PDFTools.Toast.success(PDFTools.i18n ? PDFTools.i18n.t('protect.success_unlock') : 'PDF unlocked successfully!');
+          if (unlockedCount === 0) {
+            throw lastError || new Error('Incorrect password.');
+          }
 
-        if (PDFTools.ChainedActions) {
-          const optionsPanel = document.querySelector('.workspace-options-panel');
-          if (optionsPanel) {
-            PDFTools.ChainedActions.render(optionsPanel, {
-              currentTool: 'protect',
-              fileName: `${baseName}_unlocked.pdf`,
-              getFile: () => outputBytes
-            });
+          const zipBlob = await zip.generateAsync({ type: 'blob' });
+          saveAs(zipBlob, 'unlocked_documents.zip');
+
+          if (failedNames.length > 0) {
+            const warnMsg = t('protect.partial_unlock_warning', `${unlockedCount} documents unlocked, ${failedNames.length} failed: ${failedNames.join(', ')}`)
+              .replace('{ok}', String(unlockedCount))
+              .replace('{fail}', String(failedNames.length))
+              .replace('{names}', failedNames.join(', '));
+            PDFTools.Toast.error(warnMsg);
+          } else {
+            const okMsg = t('protect.success_unlock_batch', `All ${unlockedCount} documents unlocked into ZIP!`).replace('{count}', String(unlockedCount));
+            PDFTools.Toast.success(okMsg);
+          }
+        } else {
+          const targetFile = queuedFiles[0];
+          const outputBytes = await PDFTools.Protect.unlockPdf(targetFile, pass, (pct) => {
+            btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>Unlocking (${pct}%)...</span>`;
+          });
+          lastProcessedBytes = outputBytes;
+          const baseName = targetFile.name.replace(/\.pdf$/i, '');
+          PDFTools.Download.save(outputBytes, `${baseName}_unlocked.pdf`);
+
+          if (PDFTools.RecentFiles) {
+            PDFTools.RecentFiles.add(targetFile.name, targetFile.size, 'Unlock PDF', 'unlock');
+          }
+
+          PDFTools.Toast.success(t('protect.success_unlock', 'PDF unlocked successfully!'));
+
+          if (PDFTools.ChainedActions) {
+            const optionsPanel = document.querySelector('.workspace-options-panel');
+            if (optionsPanel) {
+              PDFTools.ChainedActions.render(optionsPanel, {
+                currentTool: 'protect',
+                fileName: `${baseName}_unlocked.pdf`,
+                getFile: () => outputBytes
+              });
+            }
           }
         }
       } catch (err) {
@@ -374,8 +610,10 @@
         PDFTools.Toast.error(err.message || 'Incorrect password.');
       } finally {
         btnApplyUnlock.disabled = false;
-        btnApplyUnlock.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg> <span>Unlock & Download PDF</span>`;
-        if (lastProcessedBytes && openStudioBtn) openStudioBtn.style.display = 'inline-flex';
+        updateActionButtons();
+        if (lastProcessedBytes && openStudioBtn && queuedFiles.length === 1) {
+          openStudioBtn.style.display = 'inline-flex';
+        }
       }
     });
 
@@ -393,30 +631,6 @@
       });
     }
 
-    resetBtn.addEventListener('click', () => {
-      currentFile = null;
-      lastProcessedBytes = null;
-      currentPdfjsDoc = null;
-      if (activeRenderTask) {
-        try { activeRenderTask.cancel(); } catch (_) {}
-      }
-      if (protectPreviewCanvas) {
-        protectPreviewCanvas.style.display = 'none';
-        const ctx = protectPreviewCanvas.getContext('2d');
-        if (ctx) ctx.clearRect(0, 0, protectPreviewCanvas.width, protectPreviewCanvas.height);
-      }
-      if (previewSkeleton) previewSkeleton.style.display = 'flex';
-      if (lockedPreviewPlaceholder) lockedPreviewPlaceholder.style.display = 'none';
-      if (previewNav) previewNav.style.display = 'none';
-      const existingChained = document.querySelector('.chained-actions-wrapper');
-      if (existingChained) existingChained.remove();
-
-      protectUserPassword.value = '';
-      protectConfirmPassword.value = '';
-      unlockPasswordInput.value = '';
-      if (openStudioBtn) openStudioBtn.style.display = 'none';
-      workspaceState.style.display = 'none';
-      uploadState.style.display = 'block';
-    });
+    resetBtn.addEventListener('click', resetWorkspace);
   });
 })();

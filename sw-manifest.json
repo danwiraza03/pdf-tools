@@ -1,12 +1,12 @@
 {
-  "version": "pdf-tools-v81d8f94fc8",
+  "version": "pdf-tools-vf06a945d7a",
   "vendorVersion": "pdf-tools-vendor-v4461a35c2a",
-  "compositeHash": "81d8f94fc8d6b54d45e67f0585bdce6613294e1481107d6564aa09172b896042",
+  "compositeHash": "f06a945d7a913fd272575b55511274e4c1310c526c38e38b02ee2533cba557c7",
   "vendorHash": "4461a35c2a4ca00c66db6cf2a6300d46859944c7317337fc75f3ad1326f8fd28",
-  "builtAt": "2026-12-01T02:55:12.632Z",
+  "builtAt": "2026-12-16T01:37:19.851Z",
   "totalFiles": 101,
-  "totalBytes": 4027241,
-  "totalMB": "3.84",
+  "totalBytes": 4036484,
+  "totalMB": "3.85",
   "files": [
     {
       "url": "./css/base.css",
@@ -350,8 +350,8 @@
     },
     {
       "url": "./js/pages/protect.js",
-      "size": 20412,
-      "hash": "d0dc0e3c3419"
+      "size": 25711,
+      "hash": "42f4500b8797"
     },
     {
       "url": "./js/pages/redact.js",
@@ -400,8 +400,8 @@
     },
     {
       "url": "./js/utils/i18n.js",
-      "size": 99605,
-      "hash": "9190c6ef2849"
+      "size": 100814,
+      "hash": "3e6a62b21d19"
     },
     {
       "url": "./manifest.json",
@@ -475,8 +475,8 @@
     },
     {
       "url": "./pages/protect.html",
-      "size": 18300,
-      "hash": "1d10a991db7a"
+      "size": 21035,
+      "hash": "22ddc62e7990"
     },
     {
       "url": "./pages/redact.html",
