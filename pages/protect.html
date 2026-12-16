@@ -64,22 +64,20 @@
       width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       margin-top: 10px;
-      max-height: 185px;
+      max-height: 260px;
       overflow-y: auto;
       padding-right: 2px;
     }
     .protect-queue-item {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      flex-direction: column;
+      gap: 6px;
       padding: 8px 10px;
       border-radius: 8px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      cursor: pointer;
       transition: border-color 0.15s ease, background-color 0.15s ease;
     }
     .protect-queue-item:hover {
@@ -89,12 +87,25 @@
       border-color: var(--tool-color, #EF4444);
       background: color-mix(in srgb, var(--tool-color, #EF4444), transparent 92%);
     }
-    .protect-queue-info {
+    .protect-queue-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .protect-queue-select {
       display: flex;
       align-items: center;
       gap: 8px;
       min-width: 0;
       flex: 1;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
     }
     .protect-queue-name {
       font-size: 0.82rem;
@@ -126,6 +137,90 @@
     .protect-queue-remove:hover {
       background: rgba(239, 68, 68, 0.15);
       color: #EF4444;
+    }
+    .protect-queue-pass-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+    .protect-queue-pass-input {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-input, var(--bg-card));
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+    .protect-queue-pass-input:focus {
+      outline: none;
+      border-color: var(--tool-color, #EF4444);
+    }
+    .protect-eye-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .protect-eye-btn:hover {
+      border-color: var(--tool-color, #EF4444);
+      color: var(--text-primary);
+    }
+    .protect-pass-mode-box {
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+    }
+    .protect-pass-mode-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .protect-pass-mode-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .protect-mode-btn {
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .protect-mode-btn.active {
+      background: var(--tool-color, #EF4444);
+      border-color: var(--tool-color, #EF4444);
+      color: #ffffff;
+    }
+    .protect-per-file-hint {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px dashed color-mix(in srgb, var(--tool-color, #EF4444), transparent 55%);
+      background: color-mix(in srgb, var(--tool-color, #EF4444), transparent 93%);
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: var(--text-primary);
     }
     .protect-add-more-btn {
       margin-top: 10px;
@@ -253,9 +348,18 @@
 
           <!-- Right Column: Security Controls & Actions -->
           <div class="workspace-options-panel">
+            <!-- Batch Password Mode Toggle (shown when 2+ files queued) -->
+            <div id="passwordModeBox" class="protect-pass-mode-box" style="display: none;">
+              <span class="protect-pass-mode-label" data-i18n="protect.pass_mode_label">Batch Password Mode</span>
+              <div class="protect-pass-mode-toggle">
+                <button type="button" id="modeSameBtn" class="protect-mode-btn active" data-i18n="protect.pass_mode_same">Same password for all</button>
+                <button type="button" id="modePerFileBtn" class="protect-mode-btn" data-i18n="protect.pass_mode_per_file">Different per file</button>
+              </div>
+            </div>
+
             <!-- Protect Section -->
             <div id="protectControls">
-              <div style="display: flex; flex-direction: column; gap: 14px;">
+              <div id="protectGlobalInputs" style="display: flex; flex-direction: column; gap: 14px;">
                 <div>
                   <label for="protectUserPassword" class="form-label" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block;" data-i18n="protect.set_password">Set Open Password</label>
                   <input type="password" id="protectUserPassword" class="form-input" placeholder="Enter secure password" data-i18n-placeholder="protect.password_placeholder" style="width: 100%;">
@@ -264,6 +368,9 @@
                   <label for="protectConfirmPassword" class="form-label" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block;" data-i18n="protect.confirm_password">Confirm Password</label>
                   <input type="password" id="protectConfirmPassword" class="form-input" placeholder="Re-type password" data-i18n-placeholder="protect.confirm_placeholder" style="width: 100%;">
                 </div>
+              </div>
+              <div id="protectPerFileHint" class="protect-per-file-hint" style="display: none;" data-i18n="protect.per_file_hint_protect">
+                Set a unique open password for each PDF in the Document Queue on the left.
               </div>
 
               <!-- Permissions Box -->
@@ -300,9 +407,12 @@
 
             <!-- Unlock Section -->
             <div id="unlockControls" style="display: none;">
-              <div>
+              <div id="unlockGlobalInputs">
                 <label for="unlockPasswordInput" class="form-label" style="font-size: 0.88rem; font-weight: 600; margin-bottom: 6px; display: block;" data-i18n="protect.enter_password">Enter Current PDF Password</label>
                 <input type="password" id="unlockPasswordInput" class="form-input" placeholder="Password to unlock" data-i18n-placeholder="protect.unlock_placeholder" style="width: 100%;">
+              </div>
+              <div id="unlockPerFileHint" class="protect-per-file-hint" style="display: none;" data-i18n="protect.per_file_hint_unlock">
+                Enter each PDF password in the queue on the left, or leave blank to enter via pop-up prompt.
               </div>
               <button type="button" id="btnApplyUnlock" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 18px; background: #16A34A; border-color: #16A34A; display:inline-flex; align-items:center; justify-content:center; gap:8px;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>

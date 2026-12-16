@@ -8,9 +8,10 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     let currentMode = 'protect'; // 'protect' | 'unlock'
+    let passwordScope = 'same'; // 'same' | 'per-file'
     let currentFile = null;
     let queuedFiles = [];
-    let isBatchMode = false;
+    let perFilePasswords = new WeakMap();
     let lastProcessedBytes = null;
     let currentPdfjsDoc = null;
     let currentPreviewPage = 1;
@@ -52,13 +53,48 @@
     const protectQueueList = document.getElementById('protectQueueList');
     const addMoreBtn = document.getElementById('addMoreBtn');
     const extraFileInput = document.getElementById('extraFileInput');
+    const passwordModeBox = document.getElementById('passwordModeBox');
+    const modeSameBtn = document.getElementById('modeSameBtn');
+    const modePerFileBtn = document.getElementById('modePerFileBtn');
+    const protectGlobalInputs = document.getElementById('protectGlobalInputs');
+    const protectPerFileHint = document.getElementById('protectPerFileHint');
+    const unlockGlobalInputs = document.getElementById('unlockGlobalInputs');
+    const unlockPerFileHint = document.getElementById('unlockPerFileHint');
 
     const LOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
     const UNLOCK_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>';
     const SPIN_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="spin"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+    const EYE_OPEN_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const EYE_OFF_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
 
     function t(key, fallback) {
       return (PDFTools.i18n && PDFTools.i18n.t(key)) || fallback;
+    }
+
+    function syncPasswordScopeUI() {
+      const multi = queuedFiles.length > 1;
+      const isPerFile = multi && passwordScope === 'per-file';
+
+      if (passwordModeBox) {
+        passwordModeBox.style.display = multi ? 'block' : 'none';
+      }
+      if (modeSameBtn && modePerFileBtn) {
+        modeSameBtn.classList.toggle('active', !isPerFile);
+        modePerFileBtn.classList.toggle('active', isPerFile);
+      }
+
+      if (protectGlobalInputs) {
+        protectGlobalInputs.style.display = isPerFile ? 'none' : 'flex';
+      }
+      if (protectPerFileHint) {
+        protectPerFileHint.style.display = isPerFile ? 'block' : 'none';
+      }
+      if (unlockGlobalInputs) {
+        unlockGlobalInputs.style.display = isPerFile ? 'none' : 'block';
+      }
+      if (unlockPerFileHint) {
+        unlockPerFileHint.style.display = isPerFile ? 'block' : 'none';
+      }
     }
 
     function makeUniqueZipName(usedNames, originalName, suffix) {
@@ -95,15 +131,19 @@
         return;
       }
 
+      const showPerFileInputs = (passwordScope === 'per-file');
       protectQueueList.style.display = 'flex';
       queuedFiles.forEach((file, idx) => {
         const row = document.createElement('div');
         row.className = 'protect-queue-item' + (file === currentFile ? ' active' : '');
-        row.setAttribute('role', 'button');
-        row.setAttribute('tabindex', '0');
 
-        const info = document.createElement('div');
-        info.className = 'protect-queue-info';
+        const topRow = document.createElement('div');
+        topRow.className = 'protect-queue-top';
+
+        const selectBtn = document.createElement('button');
+        selectBtn.type = 'button';
+        selectBtn.className = 'protect-queue-select';
+        selectBtn.setAttribute('aria-label', `Preview ${file.name}`);
 
         const icon = document.createElement('span');
         icon.style.cssText = 'display:inline-flex;align-items:center;color:var(--tool-color, #EF4444);flex-shrink:0;';
@@ -118,9 +158,15 @@
         sizeEl.className = 'protect-queue-size';
         sizeEl.textContent = PDFTools.FileUtils.formatSize(file.size);
 
-        info.appendChild(icon);
-        info.appendChild(nameEl);
-        info.appendChild(sizeEl);
+        selectBtn.appendChild(icon);
+        selectBtn.appendChild(nameEl);
+        selectBtn.appendChild(sizeEl);
+        selectBtn.addEventListener('click', () => {
+          if (currentFile !== file) {
+            currentFile = file;
+            syncWorkspaceUI(true);
+          }
+        });
 
         const removeBtn = document.createElement('button');
         removeBtn.type = 'button';
@@ -128,27 +174,45 @@
         removeBtn.setAttribute('aria-label', `Remove ${file.name}`);
         removeBtn.title = `Remove ${file.name}`;
         removeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
-        removeBtn.addEventListener('click', (e) => {
-          e.stopPropagation();
+        removeBtn.addEventListener('click', () => {
           removeQueuedFile(idx);
         });
 
-        const selectForPreview = () => {
-          if (currentFile !== file) {
-            currentFile = file;
-            syncWorkspaceUI(true);
-          }
-        };
-        row.addEventListener('click', selectForPreview);
-        row.addEventListener('keydown', (e) => {
-          if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            selectForPreview();
-          }
-        });
+        topRow.appendChild(selectBtn);
+        topRow.appendChild(removeBtn);
+        row.appendChild(topRow);
 
-        row.appendChild(info);
-        row.appendChild(removeBtn);
+        if (showPerFileInputs) {
+          const passRow = document.createElement('div');
+          passRow.className = 'protect-queue-pass-row';
+
+          const passInput = document.createElement('input');
+          passInput.type = 'password';
+          passInput.className = 'protect-queue-pass-input';
+          passInput.placeholder = t('protect.per_file_pass_placeholder', 'Password for this PDF');
+          passInput.setAttribute('aria-label', `Password for ${file.name}`);
+          passInput.value = perFilePasswords.get(file) || '';
+          passInput.addEventListener('input', () => {
+            perFilePasswords.set(file, passInput.value);
+          });
+
+          const eyeBtn = document.createElement('button');
+          eyeBtn.type = 'button';
+          eyeBtn.className = 'protect-eye-btn';
+          eyeBtn.setAttribute('aria-label', `Show password for ${file.name}`);
+          eyeBtn.innerHTML = EYE_OPEN_SVG;
+          eyeBtn.addEventListener('click', () => {
+            const isHidden = passInput.type === 'password';
+            passInput.type = isHidden ? 'text' : 'password';
+            eyeBtn.innerHTML = isHidden ? EYE_OFF_SVG : EYE_OPEN_SVG;
+            eyeBtn.setAttribute('aria-label', `${isHidden ? 'Hide' : 'Show'} password for ${file.name}`);
+          });
+
+          passRow.appendChild(passInput);
+          passRow.appendChild(eyeBtn);
+          row.appendChild(passRow);
+        }
+
         protectQueueList.appendChild(row);
       });
     }
@@ -161,13 +225,13 @@
       if (!currentFile || !queuedFiles.includes(currentFile)) {
         currentFile = queuedFiles[0];
       }
-      isBatchMode = queuedFiles.length > 1;
+      const batch = queuedFiles.length > 1;
       lastProcessedBytes = null;
       if (openStudioBtn) openStudioBtn.style.display = 'none';
       const existingChained = document.querySelector('.chained-actions-wrapper');
       if (existingChained) existingChained.remove();
 
-      if (isBatchMode) {
+      if (batch) {
         fileNameLabel.textContent = `Batch Queue: ${queuedFiles.length} Files Selected`;
         fileSizeLabel.textContent = `Primary: ${currentFile.name}`;
       } else {
@@ -175,6 +239,7 @@
         fileSizeLabel.textContent = PDFTools.FileUtils.formatSize(currentFile.size);
       }
 
+      syncPasswordScopeUI();
       updateActionButtons();
       renderQueueList();
 
@@ -188,6 +253,9 @@
 
     function removeQueuedFile(idx) {
       const removed = queuedFiles[idx];
+      if (removed) {
+        perFilePasswords.delete(removed);
+      }
       queuedFiles.splice(idx, 1);
       if (queuedFiles.length === 0) {
         resetWorkspace();
@@ -203,7 +271,8 @@
     function resetWorkspace() {
       queuedFiles = [];
       currentFile = null;
-      isBatchMode = false;
+      perFilePasswords = new WeakMap();
+      passwordScope = 'same';
       lastProcessedBytes = null;
       currentPdfjsDoc = null;
       if (activeRenderTask) {
@@ -227,10 +296,32 @@
       protectUserPassword.value = '';
       protectConfirmPassword.value = '';
       unlockPasswordInput.value = '';
+      syncPasswordScopeUI();
       updateActionButtons();
       if (openStudioBtn) openStudioBtn.style.display = 'none';
       workspaceState.style.display = 'none';
       uploadState.style.display = 'block';
+    }
+
+    if (modeSameBtn) {
+      modeSameBtn.addEventListener('click', () => {
+        if (passwordScope !== 'same') {
+          passwordScope = 'same';
+          syncPasswordScopeUI();
+          renderQueueList();
+        }
+      });
+    }
+    if (modePerFileBtn) {
+      modePerFileBtn.addEventListener('click', () => {
+        if (passwordScope !== 'per-file') {
+          passwordScope = 'per-file';
+          syncPasswordScopeUI();
+          renderQueueList();
+          const firstInput = protectQueueList && protectQueueList.querySelector('.protect-queue-pass-input');
+          if (firstInput) firstInput.focus();
+        }
+      });
     }
 
     async function renderPreviewPage(pageNum) {
@@ -452,18 +543,60 @@
       });
     }
 
+    async function unlockSingleWithFallback(file, initialPass) {
+      try {
+        return await PDFTools.Protect.unlockPdf(file, initialPass || '');
+      } catch (firstErr) {
+        if (!PDFTools.Modal || typeof PDFTools.Modal.requestPassword !== 'function') {
+          throw firstErr;
+        }
+        let attempt = (initialPass && initialPass.length > 0) ? 2 : 1;
+        const maxAttempts = 3;
+        while (attempt <= maxAttempts) {
+          const prompted = await PDFTools.Modal.requestPassword(file.name, attempt);
+          if (prompted === null) {
+            return null; // User skipped this file
+          }
+          try {
+            const bytes = await PDFTools.Protect.unlockPdf(file, prompted);
+            perFilePasswords.set(file, prompted);
+            return bytes;
+          } catch (_) {
+            attempt++;
+          }
+        }
+        throw firstErr;
+      }
+    }
+
     btnApplyProtect.addEventListener('click', async () => {
       if (!queuedFiles || queuedFiles.length === 0) return;
+
+      const isBatch = queuedFiles.length > 1;
+      const usePerFile = isBatch && passwordScope === 'per-file';
       const pass1 = protectUserPassword.value;
       const pass2 = protectConfirmPassword.value;
 
-      if (!pass1) {
-        PDFTools.Toast.error(t('protect.error_empty', 'Please enter a password.'));
-        return;
-      }
-      if (pass1 !== pass2) {
-        PDFTools.Toast.error(t('protect.error_match', 'Passwords do not match.'));
-        return;
+      if (usePerFile) {
+        for (let i = 0; i < queuedFiles.length; i++) {
+          const f = queuedFiles[i];
+          const fp = perFilePasswords.get(f) || '';
+          if (!fp) {
+            const inputs = protectQueueList ? protectQueueList.querySelectorAll('.protect-queue-pass-input') : [];
+            if (inputs[i]) inputs[i].focus();
+            PDFTools.Toast.error(t('protect.error_file_empty', `Please enter a password for "${f.name}".`).replace('{filename}', f.name));
+            return;
+          }
+        }
+      } else {
+        if (!pass1) {
+          PDFTools.Toast.error(t('protect.error_empty', 'Please enter a password.'));
+          return;
+        }
+        if (pass1 !== pass2) {
+          PDFTools.Toast.error(t('protect.error_match', 'Passwords do not match.'));
+          return;
+        }
       }
 
       btnApplyProtect.disabled = true;
@@ -471,15 +604,16 @@
 
       try {
         const permissions = getPermissions();
-        if (queuedFiles.length > 1) {
+        if (isBatch) {
           const zip = new JSZip();
           const total = queuedFiles.length;
           const usedNames = new Set();
 
           for (let i = 0; i < total; i++) {
             const f = queuedFiles[i];
+            const filePass = usePerFile ? (perFilePasswords.get(f) || '') : pass1;
             btnApplyProtect.innerHTML = `${SPIN_SVG} <span>[${i + 1}/${total}] ${f.name}...</span>`;
-            const resBytes = await PDFTools.Protect.protectPdf(f, pass1, pass1, permissions);
+            const resBytes = await PDFTools.Protect.protectPdf(f, filePass, filePass, permissions);
             const outName = makeUniqueZipName(usedNames, f.name, '_protected.pdf');
             zip.file(outName, resBytes);
             if (PDFTools.RecentFiles) {
@@ -531,46 +665,51 @@
 
     btnApplyUnlock.addEventListener('click', async () => {
       if (!queuedFiles || queuedFiles.length === 0) return;
-      const pass = unlockPasswordInput.value;
+      const globalPass = unlockPasswordInput.value;
+      const isBatch = queuedFiles.length > 1;
+      const usePerFile = isBatch && passwordScope === 'per-file';
 
       btnApplyUnlock.disabled = true;
       btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>${t('protect.unlocking', 'Unlocking PDF...')}</span>`;
 
       try {
-        if (queuedFiles.length > 1) {
+        if (isBatch) {
           const zip = new JSZip();
           const total = queuedFiles.length;
           const usedNames = new Set();
           const failedNames = [];
           let unlockedCount = 0;
-          let lastError = null;
 
           for (let i = 0; i < total; i++) {
             const f = queuedFiles[i];
+            const initialPass = usePerFile ? (perFilePasswords.get(f) || '') : globalPass;
             btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>[${i + 1}/${total}] ${f.name}...</span>`;
             try {
-              const resBytes = await PDFTools.Protect.unlockPdf(f, pass);
+              const resBytes = await unlockSingleWithFallback(f, initialPass);
+              if (resBytes === null) {
+                failedNames.push(f.name);
+                continue;
+              }
               const outName = makeUniqueZipName(usedNames, f.name, '_unlocked.pdf');
               zip.file(outName, resBytes);
               unlockedCount++;
               if (PDFTools.RecentFiles) {
                 PDFTools.RecentFiles.add(f.name, f.size, 'Unlock PDF', 'unlock');
               }
-            } catch (fileErr) {
-              lastError = fileErr;
+            } catch (_) {
               failedNames.push(f.name);
             }
           }
 
           if (unlockedCount === 0) {
-            throw lastError || new Error('Incorrect password.');
+            throw new Error(t('protect.all_skipped', 'No documents were unlocked (wrong password or skipped).'));
           }
 
           const zipBlob = await zip.generateAsync({ type: 'blob' });
           saveAs(zipBlob, 'unlocked_documents.zip');
 
           if (failedNames.length > 0) {
-            const warnMsg = t('protect.partial_unlock_warning', `${unlockedCount} documents unlocked, ${failedNames.length} failed: ${failedNames.join(', ')}`)
+            const warnMsg = t('protect.partial_unlock_warning', `${unlockedCount} documents unlocked, ${failedNames.length} skipped/failed: ${failedNames.join(', ')}`)
               .replace('{ok}', String(unlockedCount))
               .replace('{fail}', String(failedNames.length))
               .replace('{names}', failedNames.join(', '));
@@ -581,7 +720,7 @@
           }
         } else {
           const targetFile = queuedFiles[0];
-          const outputBytes = await PDFTools.Protect.unlockPdf(targetFile, pass, (pct) => {
+          const outputBytes = await PDFTools.Protect.unlockPdf(targetFile, globalPass, (pct) => {
             btnApplyUnlock.innerHTML = `${SPIN_SVG} <span>Unlocking (${pct}%)...</span>`;
           });
           lastProcessedBytes = outputBytes;
